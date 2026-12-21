@@ -1,0 +1,9 @@
+{
+  "stage": 0,
+  "branch": "arena/0e11185c-kuyim",
+  "pr": null,
+  "commit": "b5d0705b688065a5b61ab35d8a90d4b380ae0132",
+  "commit_context": "Preflight boshlangandagi HEAD",
+  "status": "preflight_documented",
+  "next": "Ruxsatli manbalar bilan CLI prototipi uchun tadqiqot va real audio sinovi"
+}

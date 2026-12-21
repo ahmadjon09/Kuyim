@@ -1,0 +1,7 @@
+# Qarorlar
+
+- **2026-12-21 — Repo manbai.** Joriy branchda boshlang'ich README bor edi. Drive'da ikki `PROJECT_LOGS` topildi; oldingi loyiha jurnallari bor papka tanlandi. Unda `state.json` yo'q edi. Eski jurnaldagi boshqa branch natijalari bu checkoutga ko'chirilmaydi.
+- **Manba siyosati.** Rasmiy YouTube yo'li so'ralgan audio-only, yashirin video va fon ijrosiga mos emas. Ushbu integratsiya uchun yozma ruxsat yoki mos rasmiy audio manba kerak. Bosqich 1 da to'g'ridan-to'g'ri foydalanishga ruxsatli audio bilan mustaqil qismlar tekshiriladi; bu asl manba talabini bajarmaydi.
+- **Tanib olish.** Fingerprint hisoblash va katalogda moslik topish ikki alohida ish. Ruxsatli servis katalogi tasdiqlanmasa, foydalanuvchi kutubxonasi bo'yicha lokal tanish alohida cheklangan natija hisoblanadi. Mikrofon faqat foydalanuvchi tanishni boshlaganda ishlaydi, yozuv saqlanmaydi; tarmoqqa uzatish oldidan nima yuborilishi ochiq aytiladi.
+- **Build identifikatori.** `app.toml` nom uchun yagona manba. Platforma fayllari paydo bo'lganda generator va CI'da qayta generatsiya/diff hamda qo'lda kiritilgan dublikatga tekshiruv qo'shiladi. Hozir platforma fayllari yo'q.
+- **CI loglari.** Arena Drive ulanishi GitHub runnerga meros bo'lmaydi. Faqat tozalangan natijalar jo'natiladi; alohida minimal huquqli CI identifikatori (imkon bo'lsa OIDC) kerak. Maxfiy qiymatlar chat, Git yoki Drive'ga yozilmaydi. 0-bosqichda imzolash kaliti yaratilmaydi.
