@@ -60,6 +60,14 @@ python3 -m http.server 4173 --directory out
 Eslatma: repo `main` ga birlashgandan keyin Pages avtomatik deploy qiladi
 (build command yuqoridagi jadvaldagi kabi sozlangan bo‘lsa).
 
+> **⚠️ Muhim:** Next.js aniqlanganda dashboard ba'zan **Workers Builds + OpenNext**
+> (`npx opennextjs-cloudflare build`) rejimini taklif qiladi. Bu saytga kerak emas —
+> u to‘liq statik, OpenNext bosqichida yiqiladi
+> (`Running custom build ... failed`, exitCode 1). Loyiha **Pages** bo‘lishi shart.
+> Agar xato chiqsa: Pages loyihasi → Settings → Builds → Build sozlamalarida
+> custom build commandni `npm run build` ga qaytaring, outputni `out` qiling,
+> so‘ng *Retry deployment*. Yoki yangi Pages loyiha yarating (Worker emas).
+
 ## Tillar va routing
 
 | URL | Til |
