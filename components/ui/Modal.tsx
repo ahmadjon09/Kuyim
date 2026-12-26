@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Route'ga bog'langan modal: ochilganda history yozuvi qo'shiladi,
-// telefon "orqaga" tugmasi modalni yopadi (sahifadan chiqib ketilmaydi).
+// "orqaga" tugmasi modalni yopadi. Fon scroll qulflanadi, fokus trap bor.
 export function Modal({
   open,
   onOpenChange,
@@ -24,7 +24,6 @@ export function Modal({
   const panelRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
 
-  // Modal ochilganda: history yozuvi + fon scroll qulfi + fokus
   useEffect(() => {
     if (!open) return;
     restoreFocusRef.current = document.activeElement as HTMLElement | null;
@@ -34,8 +33,6 @@ export function Modal({
       pushedRef.current = true;
     }
 
-    const lenis = (window as unknown as { __kuyimLenis?: { stop: () => void; start: () => void } }).__kuyimLenis;
-    lenis?.stop();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -49,7 +46,6 @@ export function Modal({
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") requestClose();
-      // Fokus trap: Tab dialog ichida aylanadi
       if (e.key === "Tab" && panelRef.current) {
         const items = panelRef.current.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -74,16 +70,13 @@ export function Modal({
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
-      lenis?.start();
       restoreFocusRef.current?.focus?.();
     };
-    // requestClose onOpenChange ga bog'liq; ataylab faqat open o'zgarganda ishlaymiz
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   function requestClose() {
     if (pushedRef.current) {
-      // Orqaga yozuvini bosib, popstate orqali yopamiz
       window.history.back();
     } else {
       onOpenChange(false);
@@ -98,7 +91,7 @@ export function Modal({
         type="button"
         aria-label={closeLabel}
         onClick={requestClose}
-        className="modal-backdrop absolute inset-0 bg-inkdeep/70 backdrop-blur-sm"
+        className="modal-backdrop absolute inset-0 bg-inkdeep/50"
       />
       <div
         ref={panelRef}
@@ -107,22 +100,22 @@ export function Modal({
         aria-label={title}
         className={cn(
           "modal-sheet safe-pad relative flex max-h-[92dvh] w-full flex-col overflow-hidden",
-          "rounded-t-[28px] bg-ice shadow-card sm:max-w-2xl sm:rounded-[28px]"
+          "rounded-t-2xl bg-white shadow-card ring-1 ring-black/10 sm:max-w-2xl sm:rounded-2xl"
         )}
       >
-        <div className="flex items-center justify-between gap-4 px-5 pb-3 pt-5 sm:px-7 sm:pt-6">
-          <h2 className="display text-base font-bold text-ink sm:text-lg">{title}</h2>
+        <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
+          <h2 className="text-[17px] font-bold text-ink">{title}</h2>
           <button
             ref={closeRef}
             type="button"
             onClick={requestClose}
             aria-label={closeLabel}
-            className="min-touch inline-flex items-center justify-center rounded-full bg-ink/5 text-ink transition hover:bg-ink/10 active:scale-95"
+            className="min-touch inline-flex items-center justify-center rounded-lg text-muted transition hover:bg-surface hover:text-ink active:scale-95"
           >
             <X className="h-5 w-5" aria-hidden />
           </button>
         </div>
-        <div className="overflow-y-auto px-5 pb-6 sm:px-7 sm:pb-7">{children}</div>
+        <div className="overflow-y-auto px-5 py-5 sm:px-6 sm:py-6">{children}</div>
       </div>
     </div>
   );

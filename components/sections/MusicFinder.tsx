@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Pause, Play, RotateCcw } from "lucide-react";
+import { Check, Pause, Play, RotateCcw } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/uz";
-import { SceneArt } from "@/components/visuals/SceneArt";
-import { Vinyl, Waveform } from "@/components/visuals/Vinyl";
+import { Waveform } from "@/components/visuals/Waveform";
 import { Eyebrow } from "./SectionHead";
 import { cn } from "@/lib/utils";
 
 type Phase = "idle" | "playing" | "paused" | "found";
 
+// Musiqa topish: video kadr (foto) + progress + topilgan trek qatori (lar ro'yxati uslubida).
 export function MusicFinder({ t }: { t: Dictionary }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState(0);
@@ -60,31 +60,32 @@ export function MusicFinder({ t }: { t: Dictionary }) {
   const found = phase === "found";
 
   return (
-    <section id="music" className="scroll-mt-20 bg-white" aria-labelledby="music-title">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:px-8 lg:py-28">
+    <section id="music" className="scroll-mt-16 bg-white" aria-labelledby="music-title">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <Eyebrow>{t.music.eyebrow}</Eyebrow>
-          <h2 id="music-title" className="display mt-4 text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
+          <h2 id="music-title" className="display mt-3 text-4xl leading-[1.1] text-ink">
             {t.music.title}
           </h2>
-          <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-muted">{t.music.subtitle}</p>
-          <p className="mt-6 max-w-lg rounded-3xl bg-ice px-5 py-4 text-[15px] font-semibold leading-relaxed text-ink ring-1 ring-ink/5">
+          <p className="mt-4 max-w-[460px] text-lg leading-8 text-muted">{t.music.subtitle}</p>
+          <p className="mt-6 max-w-[460px] border-l-2 border-accent pl-4 text-[15px] leading-6 text-muted">
             {t.music.note}
           </p>
-          <div className="mt-7 flex flex-wrap gap-3" aria-live="polite">
+
+          <div className="mt-8 flex flex-wrap gap-3" aria-live="polite">
             <button
               type="button"
               onClick={toggle}
-              className="min-touch inline-flex items-center gap-2 rounded-full bg-ink px-6 font-bold text-ice transition hover:bg-violet2 active:scale-95"
+              className="min-touch inline-flex items-center gap-2 rounded-[10px] bg-ink px-5 font-semibold text-white transition hover:bg-black active:scale-[0.98]"
             >
-              {playing ? <Pause className="h-5 w-5" aria-hidden /> : <Play className="h-5 w-5" aria-hidden />}
+              {playing ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4" aria-hidden />}
               {playing ? t.music.paused : found ? t.music.retry : t.music.play}
             </button>
             {(phase === "paused" || found) && (
               <button
                 type="button"
                 onClick={reset}
-                className="min-touch inline-flex items-center gap-2 rounded-full bg-ink/5 px-5 text-sm font-bold text-ink transition hover:bg-ink/10 active:scale-95"
+                className="min-touch inline-flex items-center gap-2 rounded-[10px] border border-line px-4 text-sm font-semibold text-ink transition hover:border-ink/30 active:scale-[0.98]"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden />
                 {t.music.retry}
@@ -94,70 +95,66 @@ export function MusicFinder({ t }: { t: Dictionary }) {
         </div>
 
         <div>
-          {/* Video pleyer kartasi */}
-          <div className="relative overflow-hidden rounded-[32px] bg-inkdeep shadow-card">
-            <div className="relative aspect-video">
-              <div className={cn("absolute inset-0", playing && "animate-drift")}>
-                <SceneArt scene="concert" />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-inkdeep/70 via-transparent to-transparent" aria-hidden />
-              <button
-                type="button"
-                onClick={toggle}
-                aria-label={playing ? t.music.paused : t.music.play}
-                className="min-touch absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-ink shadow-card transition hover:scale-105 active:scale-95"
+          {/* Video kadr */}
+          <div className="relative aspect-video overflow-hidden rounded-2xl bg-inkdeep shadow-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/concert.jpg" alt={t.music.trackTitle} className="h-full w-full object-cover" loading="lazy" />
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent" aria-hidden />
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={playing ? t.music.paused : t.music.play}
+              className="min-touch absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-card transition hover:scale-105 active:scale-95"
+            >
+              {playing ? (
+                <Pause className="h-5 w-5 fill-current" aria-hidden />
+              ) : (
+                <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden />
+              )}
+            </button>
+            <span className="absolute bottom-4 left-4 right-4">
+              <span
+                role="progressbar"
+                aria-valuenow={Math.round(progress)}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={t.music.listeningLabel}
+                className="block h-1 overflow-hidden rounded-full bg-white/35"
               >
-                {playing ? (
-                  <Pause className="h-7 w-7 fill-current" aria-hidden />
-                ) : (
-                  <Play className="ml-1 h-7 w-7 fill-current" aria-hidden />
-                )}
-              </button>
-              <span className="absolute bottom-4 left-4 right-4 sm:right-auto">
-                <span
-                  role="progressbar"
-                  aria-valuenow={Math.round(progress)}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-label={t.music.listeningLabel}
-                  className="block h-2 overflow-hidden rounded-full bg-white/30"
-                >
-                  <span
-                    className="block h-full rounded-full bg-gradient-to-r from-violet2 via-coral to-amber2 transition-[width] duration-100"
-                    style={{ width: `${progress}%` }}
-                  />
-                </span>
+                <span className="block h-full bg-white transition-[width] duration-100" style={{ width: `${progress}%` }} />
               </span>
+              <span className="mt-1.5 block text-[11px] font-semibold text-white/80">
+                {phase === "idle" ? "0:00" : `0:${String(Math.floor((progress / 100) * 30)).padStart(2, "0")}`} / 0:30
+              </span>
+            </span>
+          </div>
+
+          {/* Trek qatori */}
+          <div className="mt-4 flex items-center gap-3 rounded-xl border border-line bg-white px-3.5 py-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/concert.jpg" alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" loading="lazy" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[15px] font-semibold text-ink">{t.music.trackTitle}</p>
+              <p className="truncate text-sm text-muted">{t.music.trackArtist}</p>
             </div>
-          </div>
-
-          {/* Tovush to'lqini */}
-          <div className="mt-6 flex items-center justify-between gap-4 rounded-[28px] bg-ice px-5 py-4 ring-1 ring-ink/5">
-            <p className="text-sm font-extrabold text-ink">
-              {playing ? t.music.listeningLabel : found ? t.music.foundLabel : phase === "paused" ? t.music.paused : t.music.play}
-              <span className="block text-xs font-bold text-muted">
-                {phase === "idle" ? "0:30" : `0:${String(Math.floor((progress / 100) * 30)).padStart(2, "0")} / 0:30`}
+            {playing && <Waveform bars={12} playing className="shrink-0" barClassName="bg-accent" />}
+            {found ? (
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-2.5 py-1.5 text-xs font-bold text-white">
+                <Check className="h-3.5 w-3.5" aria-hidden />
+                {t.music.foundLabel}
               </span>
-            </p>
-            <Waveform bars={26} playing={playing} barClassName={found ? "bg-coral" : "bg-violet2"} />
+            ) : (
+              <span className={cn("shrink-0 text-sm tabular-nums text-muted")}>0:30</span>
+            )}
           </div>
 
-          {/* Topilgan trek kartasi */}
           <div aria-live="polite">
             {found && (
-              <div className="toast-in mt-4 flex items-center gap-4 rounded-[28px] bg-ink px-5 py-4 text-white shadow-card">
-                <Vinyl className="h-14 w-14 shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber2">
-                    <CheckCircle2 className="h-4 w-4" aria-hidden />
-                    {t.music.foundLabel}
-                  </p>
-                  <p className="truncate text-lg font-extrabold leading-snug">{t.music.trackTitle}</p>
-                  <p className="truncate text-sm font-semibold text-white/60">{t.music.trackArtist}</p>
-                  <p className="mt-0.5 text-sm font-medium text-white/70">{t.music.foundBody}</p>
-                </div>
-              </div>
+              <p className="toast-in mt-3 text-[15px] leading-6 text-muted">
+                <span className="font-semibold text-ink">{t.music.foundLabel}.</span> {t.music.foundBody}
+              </p>
             )}
+            {playing && <p className="mt-3 text-[15px] font-medium text-muted">{t.music.listeningLabel}…</p>}
           </div>
         </div>
       </div>

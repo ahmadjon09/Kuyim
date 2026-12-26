@@ -109,3 +109,25 @@ o‘zgarish faqat shu faylda qilinadi (sayt, demo tekshiruvi va modal avtomatik 
 Brauzer muhiti bo‘lmagani sababli bir qator tekshiruvlar bajarilmadi —
 ro‘yxat va sabablar `QA_REPORT.md` da. Ishga tushirishdan oldin egasi
 lokal/brauzerda tasdiqlashi tavsiya etiladi (skrinshotlar matritsasi + Lighthouse).
+
+## 11. v2 — Unslop qayta loyihalash (2026-12-26, foydalanuvchi fikri asosida)
+
+Foydalanuvchi v1 ni "AI slop ko‘p" deb baholadi: gradientlar, SVG sahnalar,
+suzuvchi kartalar, marquee va GSAP/Lenis scroll-morfing shubha uyg‘otdi.
+Internetdan unslop metodologiyasi o‘rganildi (Manba: heydamir/unslop, CC BY 4.0;
+nxtlevelcode va design.yaps.ai anti-slop gidlari) va quyidagi qarorlar qabul qilindi:
+
+- **GSAP, Lenis, magnit tugmalar, mouse-tilt, parallax, marquee — to‘liq olib tashlandi.**
+  Scroll native. Yagona scroll effekti: "Qanday ishlaydi" bo‘limidagi
+  **sticky telefon** (IntersectionObserver ekranlarni almashtiradi) — jiddiy
+  platformalar (Linear/Raycast uslubi) kabi: effekt ma’lumotni tushuntiradi.
+- **SVG sahna/Vinil bezaklari o‘rniga generatsiya qilingan fotosuratlar**
+  (`public/images/`, 6 ta). Hero/demoda real foto + DOM chat UI.
+- **Ranglar:** oq fon + neytral ink `#12181F` + sirt `#F5F6F7` + chiziq `#E4E7EA`.
+  Gradient tugma/matn/soya yo‘q. Accent `#5B3DF5` faqat kichik elementlarda.
+- **Shrift:** Unbounded olib tashlandi; butun sayt Manrope (sarlavha 700, −0.03em).
+- **Radiuslar:** yorliq 6 / tugma-input 10 / karta-media 16 (unslop tokenlari).
+- Birinchi yuklama JS: 172 kB → 123 kB (GSAP/Lenis olib tashlangani uchun).
+- §3–§4 dagi v1 qarorlarning shu bandlarga zid qismlari v2 bilan almashtirilgan
+  hisoblanadi (palitra asoslari va "diorama" g‘oyalari emas, ularning bezakli shakli).
+- To‘liq yo‘nalish: `DESIGN.md`.

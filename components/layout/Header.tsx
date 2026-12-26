@@ -7,23 +7,15 @@ import { Check, ChevronDown, Menu, Send } from "lucide-react";
 import { BOT_URL, LOCALES, localeInfo, type Locale } from "@/lib/config/site";
 import type { Dictionary } from "@/lib/i18n/uz";
 import { Logo } from "@/components/brand/Logo";
-import { Magnetic } from "@/components/ui/Magnetic";
 import { Modal } from "@/components/ui/Modal";
 import { cn } from "@/lib/utils";
+import { prefersReducedMotion } from "@/lib/utils";
 
 export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
   const pathname = usePathname() ?? `/${lang}/`;
-  const [scrolled, setScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // Til menyusi: tashqarida bosilsa / Escape — yopiladi
   useEffect(() => {
@@ -43,7 +35,6 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
   }, [langOpen]);
 
   const isHome = pathname.replace(/\/$/, "") === `/${lang}`;
-  const isLegal = pathname.includes("/privacy") || pathname.includes("/terms");
   const sectionHref = (hash: string) => (isHome ? hash : `/${lang}/${hash}`);
 
   const links = [
@@ -68,28 +59,19 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
       window.location.href = `/${lang}/${hash}`;
       return;
     }
-    // Modal history yozuvi yopilgach (popstate) aylantirish
     window.setTimeout(() => {
-      const target = document.querySelector(hash);
-      const lenis = (window as unknown as { __kuyimLenis?: { scrollTo: (t: Element, o?: object) => void } }).__kuyimLenis;
-      if (target && lenis) lenis.scrollTo(target, { offset: -84 });
-      else target?.scrollIntoView({ behavior: "smooth" });
+      document.querySelector(hash)?.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
     }, 380);
   }
 
-  const darkText = scrolled || isLegal;
-
   return (
     <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-[80] transition-all duration-300",
-          scrolled ? "bg-ice/90 shadow-[0_10px_40px_-18px_rgba(11,10,40,.35)] backdrop-blur-xl" : "bg-transparent"
-        )}
-      >
-        <div className="safe-pad mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <Link href={`/${lang}/`} aria-label="Kuyim" className="min-touch inline-flex items-center rounded-full">
-            <Logo dark={darkText} />
+      <header className="fixed inset-x-0 top-0 z-[80] border-b border-line bg-white/85 backdrop-blur">
+        <div className="safe-pad mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+          <Link href={`/${lang}/`} aria-label="Kuyim" className="min-touch inline-flex items-center rounded-lg">
+            <Logo dark />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
@@ -97,10 +79,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
               <a
                 key={l.href}
                 href={l.href}
-                className={cn(
-                  "min-touch inline-flex items-center rounded-full px-3.5 text-[15px] font-semibold transition hover:bg-white/10",
-                  darkText ? "text-ink hover:bg-ink/5" : "text-white/85 hover:text-white"
-                )}
+                className="min-touch inline-flex items-center rounded-lg px-3 text-[15px] font-medium text-muted transition hover:text-ink"
               >
                 {l.label}
               </a>
@@ -116,24 +95,16 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
                 aria-expanded={langOpen}
                 aria-label={t.nav.language}
                 onClick={() => setLangOpen((v) => !v)}
-                className={cn(
-                  "min-touch inline-flex items-center gap-1.5 rounded-full px-3.5 text-sm font-bold transition active:scale-95",
-                  darkText
-                    ? "bg-ink/5 text-ink hover:bg-ink/10"
-                    : "bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20"
-                )}
+                className="min-touch inline-flex items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-ink transition hover:bg-surface active:scale-95"
               >
                 {localeInfo(lang).short}
-                <ChevronDown
-                  className={cn("h-4 w-4 transition-transform", langOpen && "rotate-180")}
-                  aria-hidden
-                />
+                <ChevronDown className={cn("h-4 w-4 text-muted transition-transform", langOpen && "rotate-180")} aria-hidden />
               </button>
               {langOpen && (
                 <div
                   role="menu"
                   aria-label={t.nav.language}
-                  className="absolute right-0 top-[calc(100%+10px)] w-56 overflow-hidden rounded-3xl bg-white p-1.5 shadow-card ring-1 ring-ink/10"
+                  className="absolute right-0 top-[calc(100%+8px)] w-52 rounded-xl border border-line bg-white p-1.5 shadow-card"
                 >
                   {LOCALES.map((loc) => (
                     <a
@@ -144,44 +115,39 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
                       hrefLang={loc.code}
                       onClick={() => setLangOpen(false)}
                       className={cn(
-                        "min-touch flex items-center justify-between gap-3 rounded-2xl px-3.5 text-[15px] font-semibold text-ink transition hover:bg-ice",
-                        loc.code === lang && "bg-ice"
+                        "min-touch flex items-center justify-between gap-3 rounded-lg px-3 text-[15px] font-medium text-ink transition hover:bg-surface",
+                        loc.code === lang && "bg-surface font-semibold"
                       )}
                     >
                       <span className="inline-flex items-center gap-2.5">
-                        <span className="display inline-flex h-7 w-9 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-ice">
+                        <span className="inline-flex h-6 w-8 items-center justify-center rounded-md bg-ink text-[10px] font-bold text-white">
                           {loc.short}
                         </span>
                         {loc.nativeName}
                       </span>
-                      {loc.code === lang && <Check className="h-4 w-4 text-violet2" aria-hidden />}
+                      {loc.code === lang && <Check className="h-4 w-4 text-accent" aria-hidden />}
                     </a>
                   ))}
                 </div>
               )}
             </div>
 
-            <Magnetic className="hidden sm:block">
-              <a
-                href={BOT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-touch inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet2 to-coral px-5 text-[15px] font-bold text-white shadow-glow transition hover:brightness-110 active:scale-95"
-              >
-                <Send className="h-4 w-4" aria-hidden />
-                {t.nav.cta}
-              </a>
-            </Magnetic>
+            <a
+              href={BOT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-touch hidden items-center gap-2 rounded-[10px] bg-ink px-4 text-[15px] font-semibold text-white transition hover:bg-black active:scale-95 sm:inline-flex"
+            >
+              <Send className="h-4 w-4" aria-hidden />
+              {t.nav.cta}
+            </a>
 
             <button
               type="button"
               aria-label={t.nav.menuOpen}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(true)}
-              className={cn(
-                "min-touch inline-flex items-center justify-center rounded-full transition active:scale-95 lg:hidden",
-                darkText ? "bg-ink/5 text-ink" : "bg-white/10 text-white ring-1 ring-white/25"
-              )}
+              className="min-touch inline-flex items-center justify-center rounded-lg text-ink transition hover:bg-surface active:scale-95 lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden />
             </button>
@@ -189,41 +155,30 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
         </div>
       </header>
 
-      {/* Mobil menyu — route'ga bog'langan modal (orqaga = yopish) */}
-      <Modal
-        open={mobileOpen}
-        onOpenChange={setMobileOpen}
-        title="Kuyim"
-        closeLabel={t.nav.menuClose}
-      >
-        <nav aria-label="Mobile" className="flex flex-col gap-1 pb-2">
-          {links.map((l, i) => (
+      {/* Mobil menyu — route'ga bog'langan modal */}
+      <Modal open={mobileOpen} onOpenChange={setMobileOpen} title="Kuyim" closeLabel={t.nav.menuClose}>
+        <nav aria-label="Mobile" className="flex flex-col">
+          {links.map((l) => (
             <button
               key={l.href}
               type="button"
-              onClick={() => goToSection(l.href)}
-              className="min-touch flex items-center justify-between rounded-2xl px-4 text-left text-lg font-bold text-ink transition hover:bg-ink/5 active:scale-[0.99]"
+              onClick={() => goToSection(l.href.startsWith("#") ? l.href : l.href.split("/").pop() ?? "#demo")}
+              className="min-touch flex items-center rounded-lg px-3 text-left text-[17px] font-semibold text-ink transition hover:bg-surface"
             >
               {l.label}
-              <span className="display text-xs font-semibold text-muted">
-                0{i + 1}
-              </span>
             </button>
           ))}
           <a
             href={BOT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-touch mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet2 to-coral px-5 font-bold text-white shadow-glow active:scale-95"
+            className="min-touch mt-4 inline-flex items-center justify-center gap-2 rounded-[10px] bg-ink px-5 font-semibold text-white active:scale-95"
           >
             <Send className="h-4 w-4" aria-hidden />
             {t.nav.cta}
           </a>
-
-          <p className="px-4 pb-1 pt-5 text-xs font-bold uppercase tracking-[0.14em] text-muted">
-            {t.nav.language}
-          </p>
-          <div className="grid grid-cols-5 gap-2 px-2">
+          <p className="px-3 pb-2 pt-6 text-sm font-medium text-muted">{t.nav.language}</p>
+          <div className="grid grid-cols-5 gap-2 px-1">
             {LOCALES.map((loc) => (
               <a
                 key={loc.code}
@@ -231,10 +186,10 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
                 hrefLang={loc.code}
                 aria-current={loc.code === lang ? "true" : undefined}
                 className={cn(
-                  "min-touch inline-flex items-center justify-center rounded-2xl text-sm font-extrabold transition active:scale-95",
+                  "min-touch inline-flex items-center justify-center rounded-lg border text-sm font-bold transition active:scale-95",
                   loc.code === lang
-                    ? "bg-ink text-ice"
-                    : "bg-ink/5 text-ink hover:bg-ink/10"
+                    ? "border-ink bg-ink text-white"
+                    : "border-line text-ink hover:bg-surface"
                 )}
               >
                 {loc.short}

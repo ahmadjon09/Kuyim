@@ -10,12 +10,9 @@ Versiyalar `package.json` / `package-lock.json` da aniq ko‘rsatilgan.
 | Next.js | 15.5.x | MIT | Framework (static export) |
 | React / React DOM | 19.x | MIT | UI |
 | Tailwind CSS | 3.4.x | MIT | Uslublar |
-| GSAP (+ScrollTrigger) | 3.15.x | GSAP Standard License (no-charge) — https://gsap.com/standard-license | Hero telefoni morfingi, parallax |
-| Lenis | 1.1.x | MIT | Silliq scroll |
 | Lucide (lucide-react) | 0.469.x | ISC | UI ikonkalari (yagona ikonka oilasi) |
 | Simple Icons | 13.x | CC0-1.0 | Ijtimoiy tarmoq brend logotiplari — shakli va rangi o‘zgartirilmaydi (`components/brand/BrandIcon.tsx`) |
 | @fontsource/manrope | 5.x | OFL-1.1 | Matn shrifti (o‘z hostingida, woff2) |
-| @fontsource/unbounded | 5.x | OFL-1.1 | Display shrift (o‘z hostingida, woff2) |
 
 ## Ishlab chiqish (dev/build-time) bog‘liqliklari
 
@@ -27,11 +24,37 @@ Versiyalar `package.json` / `package-lock.json` da aniq ko‘rsatilgan.
 
 ## Shriftlar
 
-- **Unbounded** — display shrift. Google Fonts / Fontsource orqali OFL-1.1.
-  Lotin, kirill (rus, qozoq) va lotin-extended (turk, o‘zbek) subsetlarini qamraydi.
+- (Avvalgi Unbounded display shrifti unslop qayta loyihalashda olib tashlandi —
+  endi butun sayt bitta oilada: Manrope, sarlavhalar 700 vaznda.)
 - **Manrope** — matn shrifti. OFL-1.1. Yuqoridagi yozuvlarni qo‘llaydi.
 - Shriftlar npm paketlardan **o‘z hostingimizda** beriladi (Google Fonts ga tashqi so‘rov yo‘q) —
   Cloudflare Pages statik deploy va tezlik uchun.
+
+## Unslop metodologiyasi
+
+- **Unslop skill** — Damir Sokolovsky, CC BY 4.0
+  (https://github.com/heydamir/unslop). Qayta loyihalash shu skillning
+  audit → yo‘nalish → passlar tartibi bo‘yicha bajarildi; yo‘nalish va tokenlar
+  `DESIGN.md` ga yozildi. Ushbu kredit CC BY 4.0 talabi bo‘yicha beriladi.
+- Qo‘shimcha o‘rganilgan manbalar (2026-12-26):
+  - “How to Remove AI Slop From Your Website: 2026 Guide” — nxtlevelcode.com
+  - “Anti-slop principles” — design.yaps.ai/docs/principles
+  - refero-design anti-ai-slop reference — github.com/referodesign/refero_skill
+  - “How I unslop design” — Hewar Saber (X)
+
+## Generatsiya qilingan fotosuratlar (public/images/)
+
+SVG “sahna” bezaklari o‘rniga ushbu loyihaga maxsus generatsiya qilingan
+fotoreal tasvirlar ishlatiladi (AI-generated, mualliflik materiallari emas):
+
+| Fayl | Tasvir |
+|---|---|
+| hero-video.jpg | Toshkent ko‘chasida o‘zini olayotgan qiz (vertikal video kadr) |
+| concert.jpg | Jonli konsert sahnasi (binafsha yorug‘lik) |
+| mountain.jpg | Tog‘ ko‘li va sayyoh (tong) |
+| creator.jpg | Tomda raqs videosini olayotgan kontent-yaratuvchi |
+| cafe-listen.jpg | Kafeda naushnikda musiqa tinglayotgan yigit |
+| city-night.jpg | Yomg‘irdan keyingi shahar ko‘chasi (tungi) |
 
 ## Tadqiqot va ilhom
 

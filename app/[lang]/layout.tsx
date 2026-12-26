@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { LOCALE_CODES, SITE_URL, isLocale, localeInfo, type Locale } from "@/lib/config/site";
 import { getDictionary } from "@/lib/i18n";
-import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import "../globals.css";
 
 export const dynamicParams = false;
@@ -80,11 +79,11 @@ export default async function LocaleLayout({
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:font-bold focus:text-ice"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-3 focus:font-semibold focus:text-white"
         >
           {t.common.skip}
         </a>
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
       </body>
     </html>
   );

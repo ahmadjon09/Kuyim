@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-// Dizayn tizimi: "Doira va ovoz" — siyoh ko'k, elektr binafsha, anor, zarg'aldoq.
+// Dizayn tokenlari (DESIGN.md): sokin neytrallar + bitta accent. Gradientlar yo'q.
 const config: Config = {
   content: [
     "./app/**/*.{ts,tsx}",
@@ -10,24 +10,27 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#14123A",
-        inkdeep: "#0B0A28",
-        violet2: "#5B3DF5",
-        coral: "#FF3D6E",
+        ink: "#12181F",
+        inkdeep: "#0E1319",
+        surface: "#F5F6F7",
+        line: "#E4E7EA",
+        muted: "#5F6B76",
+        accent: "#5B3DF5",
+        coral: "#E5484D",
         amber2: "#FFB020",
-        ice: "#F3F4FF",
-        muted: "#6E6FA3",
+        // Eski nomlar mosligi uchun (yangi kod ink/surface ishlatadi)
+        violet2: "#5B3DF5",
+        ice: "#F5F6F7",
       },
       fontFamily: {
-        display: ["Unbounded", "Manrope", "system-ui", "sans-serif"],
+        display: ["Manrope", "system-ui", "sans-serif"],
         sans: ["Manrope", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        phone: "0 40px 90px -24px rgba(11,10,40,.55)",
-        card: "0 24px 60px -24px rgba(20,18,58,.28)",
-        glow: "0 18px 50px -12px rgba(91,61,245,.55)",
+        card: "0 1px 2px rgba(16,24,40,.06), 0 12px 32px -16px rgba(16,24,40,.16)",
+        phone: "0 24px 60px -24px rgba(16,24,40,.35)",
+        sm2: "0 1px 2px rgba(16,24,40,.08)",
       },
-      borderRadius: { "4xl": "2rem", "5xl": "2.75rem" },
     },
   },
   plugins: [],

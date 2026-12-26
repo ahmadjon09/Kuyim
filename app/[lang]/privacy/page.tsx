@@ -35,11 +35,11 @@ export default async function PrivacyPage({
   return (
     <>
       <Header lang={lang} t={t} />
-      <main id="main" className="bg-ice pb-20 pt-[108px]">
+      <main id="main" className="bg-surface pb-24 pt-32">
         <article className="mx-auto max-w-3xl px-4 sm:px-6">
           <Link
             href={`/${lang}/`}
-            className="min-touch inline-flex items-center gap-2 rounded-full bg-white px-4 font-bold text-ink shadow-sm ring-1 ring-ink/10 transition hover:ring-violet2 active:scale-95"
+            className="min-touch inline-flex items-center gap-2 rounded-[10px] border border-line bg-white px-4 font-semibold text-ink transition hover:border-ink/30 active:scale-[0.98]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
             {t.common.backHome}
@@ -58,7 +58,7 @@ export default async function PrivacyPage({
             href={BOT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-touch mt-10 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet2 to-coral px-6 font-bold text-white shadow-glow transition hover:brightness-110 active:scale-95"
+            className="min-touch mt-10 inline-flex items-center gap-2 rounded-[10px] bg-ink px-5 font-semibold text-white transition hover:bg-black active:scale-[0.98]"
           >
             <Send className="h-4 w-4" aria-hidden />
             {t.nav.cta}

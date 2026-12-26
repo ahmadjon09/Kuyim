@@ -121,3 +121,25 @@ npx lighthouse http://localhost:3000/uz/ --view   # yoki PageSpeed Insights (kuy
 
 Va eng muhimi: `lib/config/networks.ts` dagi tarmoqlar ro‘yxatini haqiqiy bot
 imkoniyatlari bilan tasdiqlang (qarang: `DECISIONS.md` §7).
+
+## Aylanish 4 — unslop qayta loyihalash (foydalanuvchi: "juda AI slop")
+
+Amallar: unslop skilli va anti-slop gidlar o‘rganildi (URLs: CREDITS.md);
+audit natijasida quyidagilar olib tashlandi — gradient tugmalar/matn/soya,
+SVG sahnalar, aylanadigan vinil, suzuvchi kartalar, marquee, magnit/tilt,
+GSAP ScrollTrigger morfingi va Lenis (foydalanuvchi scrollni "juda yomon" deb topdi).
+
+Yangi holat:
+- 6 ta fotoreal rasm generatsiya qilindi va ko‘z bilan tekshirildi
+  (`hero-video.jpg`, `creator.jpg` ochib ko‘rildi; qolganlari o‘lcham/og‘irlik
+  bo‘yicha tekshirildi). Rasmlar 1600px gacha qisqartirilib optimallashtirildi (jami ~1.6 MB).
+- Scroll: native; "Qanday ishlaydi" — sticky telefon (IntersectionObserver).
+  GSAP/Lenis paketlari `npm uninstall` qilindi.
+- First Load JS: 172 kB → 123 kB. Typecheck ✓, build ✓ (22 sahifa),
+  `qa:check` 144/144 ✓.
+
+Qolgan cheklovlar (o‘zgarmadi): brauzer muhiti yo‘qligi sababli yangi sticky-scroll
+va rasmlar **haqiqiy brauzerda tasdiqlanmadi**; Lighthouse/skrinshotlar ham
+hali ochilmagan (yuqoridagi ro‘yxat amal qiladi). Eng zaif joy sifatida
+"Qanday ishlaydi" mobil variantidagi har qadam ekrani belgilandi — brauzerda
+birinchi tekshirilishi kerak bo‘lgan joy shu.

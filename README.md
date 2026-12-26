@@ -8,7 +8,7 @@ Kuyim APK (faqat musiqa) — **tez orada**.
 
 - Next.js 15 (App Router) + TypeScript + Tailwind CSS 3
 - **Static export + Cloudflare Pages (Worker yo‘q, server yo‘q)**
-- GSAP ScrollTrigger + Lenis (silliq scroll, morph animatsiyalar)
+- Native scroll + sticky "Qanday ishlaydi" hikoyasi (IntersectionObserver)
 - Lucide ikonkalari, Simple Icons brend logotiplari, Fontsource shriftlari (o‘z hostingimizda)
 - 5 til: `uz` (asosiy), `ru`, `en`, `tr`, `kk` — routing `/uz/`, `/ru/`, `/en/`, `/tr/`, `/kk/`
 
@@ -104,13 +104,13 @@ app/sitemap.ts robots.ts manifest.ts
 components/
   layout/              # Header, Footer, FinalCta (QR)
   sections/            # Hero, Demo, MusicFinder, CirclePlayground, HowItWorks, ApkSoon, Faq, Networks
-  ui/                  # Modal (route'ga bog'langan), Phone, SmoothScroll, Magnetic, Reveal
-  visuals/             # Vinyl, Waveform, SceneArt
+  ui/                  # Modal (route'ga bog'langan), Phone
+  visuals/             # Waveform
   brand/               # Logo, BrandIcon (Simple Icons)
 lib/
   config/              # site.ts (tillar, bot), networks.ts (tarmoqlar)
   i18n/                # 5 til lug'atlari
-public/                # _redirects, _headers, og/, qr-kuyim.svg, iconlar
+public/                # _redirects, _headers, og/, qr-kuyim.svg, iconlar, images/ (foto)
 scripts/               # generate-qr.mjs, generate-og.py, qa-check.mjs
 ```
 
