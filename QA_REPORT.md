@@ -1,0 +1,123 @@
+# QA_REPORT — o‘z-o‘zini tekshirish hisoboti
+
+Sana: 2026-12-26. Prodja 10-bo‘lim talabi: kamida 3 to‘liq aylanish
+(topish → tuzatish → qayta tekshirish). Quyida har aylanish va yakuniy holat.
+
+## Ish muhiti haqida halol izoh
+
+Ushbu sandboxda **brauzer (Chromium/Firefox) yo‘q**, va uni yuklab olish ham
+imkoni bo‘lmadi: `npx playwright-core install chromium` urinildi —
+`cdn.playwright.dev` hostiga ulanish `ECONNRESET` bilan rad etildi
+(sandbox chiqish trafik faqat ruxsat etilgan hostlarga ochiq).
+Shu sababli **Playwright skrinshotlari, Lighthouse va axe ishga tushirilmadi** —
+ular "tekshirilmadi" deb ochiq yozilgan (pastga qarang).
+Buning o‘rniga statik tekshiruvlar to‘plami (`scripts/qa-check.mjs`, 144 ta tekshiruv)
+va HTTP orqali to‘liq aylanma tekshirish o‘tkazildi.
+
+## Aylanish 1 — build va birinchi tekshiruvlar
+
+Topilgan kamchiliklar:
+
+1. **`npm run build` xatosi:** `/manifest.webmanifest`, `/sitemap.xml`, `/robots.txt`
+   static export uchun `export const dynamic = "force-static"` talab qildi.
+   → Uch faylga qo‘shildi. Build o‘tdi.
+2. **Next.js 15.3.1 xavfsizlik ogohlantirishi** (CVE-2025-66478).
+   → `next@15.5.31` ga yangilandi.
+3. **GSAP litsenziya noaniqligi:** 3.12.7 ning npm litsenziya maydoni eskirgan.
+   → `gsap@3.15.1` ga yangilandi, litsenziya `CREDITS.md` ga aniq yozildi.
+4. **Ildiz `/` 404 bo‘lardi** (root layout `[lang]` ostida bo‘lgani uchun).
+   → `public/_redirects` (`/` → `/uz/`, 302) + `public/index.html` fallback qo‘shildi.
+
+Natija: build muvaffaqiyatli — **22 ta statik sahifa**
+(5 til × (bosh + privacy + terms) + icon, manifest, robots, sitemap, 404).
+
+## Aylanish 2 — kodni ko‘rib chiqish (vizual mantiq) va statik QA
+
+`scripts/qa-check.mjs` yozildi va ishga tushirildi. Kodni o‘qib topilganlar:
+
+1. **Huquqiy sahifalarda header ko‘rinmasligi:** tizimdagi ilk holatda
+   header oq matnli edi, `/privacy/` va `/terms/` foni ochiq (`bg-ice`) —
+   matn o‘qib bo‘lmasdi. → Header endi huquqiy sahifalarda ham "dark text" rejimida.
+2. **Sahifalararo anchorlar:** footer/header anchorlari (`#demo` va h.k.)
+   huquqiy sahifalarda maqsad topolmasdi.
+   → Bosh sahifada bo‘lmasa, havolalar `/{lang}/#demo` shaklida bo‘ladi
+   (`Header` `usePathname`, `Footer` `home` propgi orqali).
+3. **Hero sarlavha hajmi:** Unbounded keng shrift — rus/turk uzun satrlar
+   ("Отправьте ссылку.", "Bağlantıyı bırakın.") kichik ekranda sig‘masdi.
+   → 56px → 46px (lg), 34px → 30px (mobile), leading oshirildi.
+4. **Skip-link matni** "Demo" deb chiqardi (noto‘g‘ri). → Har tilga `common.skip` qo‘shildi.
+5. **JSON-LD da narx taklifi** bor edi (tasdiqlanmagan ma'lumot).
+   → Offer olib tashlandi. Meta keywords dan "video yuklash" olib tashlandi.
+6. **APK telefoni balandligi xavfi** (vinil 176px + matnlar ekran 9:19 dan oshishi mumkin edi).
+   → Vinil 176px → 160px.
+7. **hreflang "FAIL" — soxta signal:** React SSR da atribut `hrefLang` deb yoziladi
+   (HTML parser uni `hreflang` qiladi). Headding tekshirildi: 5 til + x-default bor.
+   → QA script tekshiruvi `rel="alternate"` soniga tuzatildi.
+
+Natija: `qa:check` — **144/144 o'tdi** (til atributlari, yagona h1,
+canonical, hreflang, OG, JSON-LD parse, ichki havolalar mavjudligi,
+sitemap 15 URL, QR/OG aktivlar, soxta matnlar yo‘qligi).
+
+## Aylanish 3 — o‘z-tanqid: "shablonmi? zerikarli joy qaysi?"
+
+Eng zaif joylar va tuzatishlar:
+
+1. **Hero morfingi haqiqiy doira emasdi:** faqat `border-radius` va `scale`
+   o‘zgarib, video 16:9 `aspect` da qolardi — oxirida ellips (pill) chiqardi.
+   → GSAP timeline endi `aspectRatio: 16/9 → 1/1` va `width: 100% → 68%` ni ham
+   interpolyatsiya qiladi — natija haqiqiy doira. Chipdagi "9:16" ham "16:9" ga tuzatildi.
+2. **Modal fokus trap yo‘q edi** (Tab fondagi elementlarga chiqib ketardi).
+   → Tab/Shift+Tab dialog ichida aylanishi qo‘shildi (`components/ui/Modal.tsx`),
+   Escape va focus-restore mavjud edi — saqlandi.
+3. **Mobil menyu tarix yozuvi qoldig‘i:** menyudan bo‘lim tanlansa,
+   modalning `pushState` yozuvi tarixda qolib, birinchi "orqaga" bosish
+   behuda bo‘lardi. → `goToSection` endi `history.back()` chaqiradi.
+4. **Bezak SVGlar screen-reader ga "rasm" deb eshitilardi**
+   (role=img, lekin nomi yo‘q). → Nomi bo‘lmasa `aria-hidden` beriladi.
+5. **Gorizontal overflow sug‘urtasi:** `body { overflow-x: clip }` qo‘shildi.
+
+Qayta tekshirish: `typecheck` ✓, `build` ✓, `qa:check` 144/144 ✓,
+HTTP smoke-test (python http.server + curl): `/`, `/uz/`, `/ru/`, `/en/`, `/tr/`, `/kk/`,
+`/uz/privacy/`, `/kk/terms/`, `/sitemap.xml`, `/robots.txt`, `/og/uz.png`,
+`/qr-kuyim.svg`, `/manifest.webmanifest` — **hammasi 200**.
+
+## Yakuniy raqamlar
+
+- Build: 22 sahifa, xatosiz. Bosh sahifa First Load JS: **~172 kB** (shared 103 kB),
+  privacy/terms: ~111 kB. (Lighthouse o‘lchovi emas — Next.js hisoboti.)
+- `npm run qa:check`: **144 ta tekshiruv, hammasi o'tdi.**
+- OG PNGlar ko‘z bilan tekshirildi (`uz`, `ru` namunalari ochib ko‘rildi):
+  1200×630, sarlavha va `@KuyimUZbot` Telegram preview o‘lchamida o‘qiladi.
+- QR SVG generatsiya qilingan, havolasi `https://t.me/KuyimUZbot`.
+
+## ⚠️ Tekshirilmadi (ochiq ro‘yxat)
+
+Quyidagilar ushbu muhitda bajarilmadi — ishga tushirishdan oldin egasi/brauzerda tekshirishi kerak:
+
+1. **Playwright skrinshotlari** (320/360/390/430/768/1024/1440/1920, landscape):
+   brauzer binary yuklab bo‘lmagani uchun olinmadi (yuqoriga qarang).
+2. **Lighthouse** (Performance ≥90, Accessibility/Best Practices/SEO ≥95 talabi):
+   brauzer kerak — o‘lchanmadi. LCP/CLS/INP raqamlari ham tasdiqlanmagan.
+3. **axe / haqiqiy screen-reader** bilan tekshirish: ARIA koddan yozilgan
+   (accordion, modal, slider, menyu), lekin SR bilan amalda sinanmadi.
+4. **Haqiqiy iPhone/Android qurilmalarida** modal "orqaga" tugmasi,
+   safe-area, 100dvh: mantiq `popstate` ga asoslangan, qurilmada tasdiqlanmadi.
+5. **Klaviatura bilan to‘liq aylanish** (demo, slider drag o‘rniga range input,
+   accordion): kod tayyor, ammo qo‘lda bosib sinanmadi.
+6. **Telegram/Discord da OG preview** jonli tekshiruvi (faqat faylning o‘zi ko‘rildi).
+7. **`prefers-reduced-motion`** rejimi: kod yo‘li yozilgan (GSAP/Lenis o‘chiq),
+   tizim sozlamasida amalda sinanmadi.
+8. **Har bir tilning to‘liq o‘qilishi** (ayniqsa `kk` tarjima sifati):
+   mashina yordamida yozildi — ona-tilida so‘zlovchi tekshirishi tavsiya etiladi.
+
+## Ishga tushirishdan oldingi tavsiya qilingan tekshiruv (egasi uchun)
+
+```bash
+npm install && npm run dev   # brauzerda /uz/, /ru/, /en/, /tr/, /kk/ ni oching
+# DevTools: 320 / 390 / 768 / 1440 kengliklar, mobil menyu, modal + "orqaga",
+# demo havola oqimi, slider, til almashtirish
+npx lighthouse http://localhost:3000/uz/ --view   # yoki PageSpeed Insights (kuyim.uz)
+```
+
+Va eng muhimi: `lib/config/networks.ts` dagi tarmoqlar ro‘yxatini haqiqiy bot
+imkoniyatlari bilan tasdiqlang (qarang: `DECISIONS.md` §7).

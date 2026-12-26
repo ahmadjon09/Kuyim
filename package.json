@@ -1,0 +1,41 @@
+{
+  "name": "kuyim-landing",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "og": "python3 scripts/generate-og.py",
+    "qr": "node scripts/generate-qr.mjs",
+    "assets": "node scripts/generate-qr.mjs && python3 scripts/generate-og.py",
+    "qa:check": "node scripts/qa-check.mjs"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "5.2.5",
+    "@fontsource/unbounded": "5.2.5",
+    "gsap": "^3.15.1",
+    "lenis": "1.1.18",
+    "lucide-react": "0.469.0",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "13.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "@types/qrcode": "1.5.5",
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "autoprefixer": "10.4.21",
+    "postcss": "8.5.3",
+    "qrcode": "1.5.4",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.8.3"
+  }
+}

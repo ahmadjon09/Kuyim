@@ -1,0 +1,111 @@
+# DECISIONS — qabul qilingan qarorlar
+
+Sana: 2026-12-26. Prodja (master prompt) bo‘yicha qabul qilingan asosiy qarorlar.
+Savol tug‘ilganda oqilona qaror qabul qilindi; egasi tasdig‘i talab qiladigan
+joylar shu yerda **⚠️ EGASI TASDIG‘I** deb belgilangan.
+
+## 1. Tillar: 5 til — `/uz/`, `/ru/`, `/en/`, `/tr/`, `/kk/`
+
+- Asosiy til — **o‘zbek (lotin)** (`/uz/`, default, x-default).
+- Qo‘shimcha: rus (mintaqa bo‘yicha eng keng tarqalgan ikkinchi til), ingliz (global),
+  turk (o‘zbekka yaqin turkiy bozor, lotin yozuv), qozoq (Markaziy Osiyo, kirill).
+- Routing: `app/[lang]/` segmenti, `generateStaticParams` + `dynamicParams=false`.
+- Har til: bosh sahifa, `/privacy/`, `/terms/`. Hreflang + canonical har sahifada.
+- Til tanlash — custom dropdown (5 til, to‘liq URL almashtirish);
+  mobil menyuda ham til tugmalari bor.
+- `html lang` tilga mos chiqishi uchun yagona root layout `app/[lang]/layout.tsx`
+  da joylashgan. Shu sababli `app/page.tsx` yo‘q; ildiz `/` quyidagilar bilan yopiladi:
+  - `public/_redirects`: `/` → `/uz/` (Cloudflare Pages, 302)
+  - `public/index.html`: meta-refresh → `/uz/` (boshqa statik serverlar uchun fallback)
+
+## 2. Cloudflare Pages: zero-Worker, to‘liq statik export
+
+- `next.config.ts`: `output: "export"`, `trailingSlash: true`, rasmlar optimizatsiyasiz
+  (statik hostingda Next image serveri yo‘q).
+- Middleware, API route, server action — **yo‘q**. Deploy: `npm run build` → `out/`.
+- `public/_headers`: nosniff/referrer/permissions + keshlash qoidalari.
+  (`X-Frame-Options` ataylab qo‘yilmadi — preview/iframe muhitlarini buzmaslik uchun.)
+
+## 3. Dizayn: "Doira va ovoz"
+
+- Palitra prodjadan olindi, o‘zgartirilmadi:
+  siyoh ko‘k `#14123A`, elektr binafsha `#5B3DF5`, anor `#FF3D6E`,
+  zarg‘aldoq `#FFB020`, muzdek oq `#F3F4FF` (`tailwind.config.ts`).
+- Fon bezaklari — ma’noli: tovush halqalari, nuqtali setka, vinil zinapoyasi.
+  Sababsiz gradient dog‘lar ishlatilmadi.
+- Shriftlar: **Unbounded** (display) + **Manrope** (matn), Fontsource orqali
+  o‘z hostingida (woff2, subsetlar: lotin, lotin-extended, kirill, kirill-extended).
+  O‘zbekcha `oʻ/gʻ`, turkcha belgilar va kirill (rus/qozoq) qo‘llanadi.
+- Takroriy "bir xil kartochka qatori + har bo‘limda fade-up" dan qochildi:
+  har bo‘limning harakati alohida (hero morfingi, chat demo, player, drag-slider,
+  zinapoya qadamlari, tinglash halqalari, accordion).
+
+## 4. Telefon va animatsiyalar: CSS 3D (WebGL emas)
+
+- Telefon maketlari CSS 3D (`components/ui/Phone.tsx`) — ekran ichi jonli UI.
+- React Three Fiber/WebGL ishlatilmadi: statik export + tezlik + fallback soddaligi.
+  WebGL ishlamasa ham sayt to‘liq ishlaydi (standart DOM/CSS).
+- GSAP ScrollTrigger: hero telefoni burilishi + video **to‘rtburchak → doira**
+  morfingi (aspect 16:9 → 1:1, border-radius → 999px) + musiqa kartasi chiqishi.
+  Pinning qilinmaydi — scroll "o‘g‘irlanmaydi".
+- Lenis — silliq scroll; anchorlar Lenis orqali (offset −84px, header balandligi).
+- Sichqoncha: telefon tilt, magnit tugmalar (`Magnetic`), parallax (chip kartalar).
+  Touch qurilmalarda tilt/magnit o‘chiq (pointerType tekshiruvi).
+- `prefers-reduced-motion`: GSAP/Lenis/tilt o‘chiriladi, CSS media-query
+  barcha animatsiyalarni minimalga tushiradi.
+
+## 5. Interaktivlik (demo chegarasi aniq)
+
+- **Demo (Telegram chat):** namuna havolalar (Instagram/TikTok/YouTube) yoki
+  o‘z havolasi → loading (typing nuqtalari) → natija (video/photo/carousel).
+  Noto‘g‘ri domen — xato holati; bo‘sh input — alohida xato. "Yuklab olish (demo)"
+  haqiqiy fayl bermaydi — toast: *"Bu demo: haqiqiy fayl Telegram botida olinadi."*
+  Barcha namuna kontent "Demo" deb belgilangan.
+- **Musiqa topish:** player + tovush to‘lqini + topilgan trek kartasi (namuna trek).
+- **Dumaloq video:** slider (`input[type=range]`, klaviatura bilan ishlaydi) +
+  previewni drag qilish. Konstruksiya width/aspect/radius interpolyatsiyasi.
+- **APK:** "tinglash" animatsiyasi (halqalar) → topilgan namuna trek.
+  Yuklab olish tugmasi **yo‘q** — faqat "Telegramda kuzatish" CTA si.
+- **Modal (tarmoqlar jadvali, mobil menyu):** route'ga bog‘langan —
+  ochilganda `history.pushState`, "orqaga" yopadi, fon scroll qulflanadi,
+  fokus trap + Escape + focus restore. Mobilga bottom-sheet.
+- FAQ — custom accordion (aria-expanded/controls, grid animatsiya).
+- Til menyusi — custom dropdown (tashqi bosish/Escape bilan yopiladi).
+
+## 6. Soxta ma'lumotlar yo‘q
+
+- Statistika, foydalanuvchilar soni, sharhlar, reytinglar, narxlar **kiritilmadi**.
+- JSON-LD da rating/offer yo‘q (faqat WebSite + SoftwareApplication tavsifi va FAQPage).
+- Meta keywords da "video yuklash" kabi tasdiqlanmagan da'volar olib tashlandi.
+
+## 7. ⚠️ EGASI TASDIG‘I KERAK: tarmoqlar ro‘yxati
+
+`lib/config/networks.ts` — bitta config fayl. Hozirgi ro‘yxat (bot tavsifidan kelib chiqib):
+
+Instagram (video/photo/carousel, musiqa, doira) · TikTok (video/photo, musiqa, doira) ·
+YouTube (video, musiqa, doira) · Facebook (video/photo/carousel, doira) ·
+Pinterest (photo/video) · X (video/photo, doira).
+
+Imkoniyatlar (musiqa/doira) taxminiy belgilangan. **Ishga tushirishdan oldin egasi
+haqiqiy bot imkoniyatlari bilan solishtirib tasdiqlashi yoki tuzatishi shart** —
+o‘zgarish faqat shu faylda qilinadi (sayt, demo tekshiruvi va modal avtomatik yangilanadi).
+
+## 8. OG rasmlar va QR
+
+- OG: `scripts/generate-og.py` (Pillow) — 5 til × 1200×630 PNG,
+  `public/og/<lang>.png`. Dizayn: vinil doirasi + sarlavha satrlari + `kuyim.uz` / `@KuyimUZbot`.
+- QR: `scripts/generate-qr.mjs` (qrcode) — `public/qr-kuyim.svg` → `https://t.me/KuyimUZbot`.
+  Saytda faqat desktopda (`lg:`) ko‘rinadi, talabga muvofiq.
+
+## 9. Kod qoidalari
+
+- Izohlar qisqa o‘zbekcha (komponentlar boshida 1–2 satr).
+- Barcha matnlar tarjima fayllarida (`lib/i18n/`); komponentlarda qattiq matn qoldirilmadi
+  (istreamlardan tashqari: "Kuyim", "@KuyimUZbot", trek vaqtlari 0:30 kabi universal belgilar).
+- "Qolgani shu yerda" qisqartmalari yo‘q — kod to‘liq yozilgan.
+
+## 10. Tekshirilmagan narsalar
+
+Brauzer muhiti bo‘lmagani sababli bir qator tekshiruvlar bajarilmadi —
+ro‘yxat va sabablar `QA_REPORT.md` da. Ishga tushirishdan oldin egasi
+lokal/brauzerda tasdiqlashi tavsiya etiladi (skrinshotlar matritsasi + Lighthouse).
