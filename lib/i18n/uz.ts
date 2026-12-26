@@ -1,0 +1,276 @@
+// O'zbekcha matnlar (asosiy til). Boshqa tillar shu struktura bilan bir xil.
+export const uz = {
+  meta: {
+    title: "Kuyim — havoladan musiqa, video va doiraviy videoga",
+    description:
+      "Kuyim Telegram boti: ijtimoiy tarmoqlardan video, rasm va karuselni ajratadi, videodagi musiqani topadi va har qanday videoni dumaloq videoga aylantiradi.",
+  },
+  nav: {
+    demo: "Demo",
+    music: "Musiqa",
+    circle: "Doira",
+    how: "Qanday ishlaydi",
+    apk: "APK",
+    faq: "Savollar",
+    cta: "Telegramda ochish",
+    menuOpen: "Menyuni ochish",
+    menuClose: "Menyuni yopish",
+    language: "Tilni tanlash",
+  },
+  common: {
+    demoBadge: "Demo · namuna kontent",
+    soon: "Tez orada",
+    yes: "Bor",
+    no: "—",
+    backHome: "Bosh sahifaga qaytish",
+    skip: "Asosiy kontentga o‘tish",
+    close: "Yopish",
+    formatsVideo: "Video",
+    formatsPhoto: "Rasm",
+    formatsCarousel: "Karusel",
+    formatsAudio: "Audio",
+    capMusic: "Musiqa topish",
+    capCircle: "Doiraviy video",
+  },
+  hero: {
+    badge: "Telegram bot · @KuyimUZbot",
+    titleLines: ["Havola tashlang.", "Musiqa toping.", "Doira yasang."],
+    subtitle:
+      "Video, rasm yoki karusel havolasini Kuyim botiga yuboring — faylning o‘zini, undagi musiqani yoki dumaloq videoni tayyor holda olasiz.",
+    ctaPrimary: "Telegramda ochish",
+    ctaSecondary: "Jonli demoni ko‘rish",
+    note: "Ro‘yxatdan o‘tish yo‘q · Havola yuborish kifoya",
+    kinds: ["Video", "Rasm", "Karusel", "Musiqa qidiruv", "Qo'shiq tanish", "Doiraviy video"],
+    phoneGreeting: "Havolani shu yerga tashlang",
+    phoneMusicFound: "Musiqa topildi",
+    phoneSampleTrack: "Namuna trek · Kuyim",
+    scrollHint: "Pastga aylantiring",
+  },
+  networks: {
+    eyebrow: "Tarmoqlar",
+    title: "Qaysi havolalardan?",
+    subtitle:
+      "Maxsus parserlar va o'z serverimizdagi servislar orqali 30 dan ortiq platformadagi ochiq havolalar bilan ishlaydi. To'g'ridan-to'g'ri media havolalar (.mp4, .jpg, .mp3) ham qabul qilinadi.",
+    viewAll: "Barcha tarmoqlar va imkoniyatlar",
+    modalTitle: "Tarmoqlar va imkoniyatlar",
+    modalIntro:
+      "Platformalar ikki guruhga bo'lingan: maxsus parserlar (eng ishonchli yo'l) va o'z serverimizdagi servislar. Imkoniyatlar platformaga qarab farq qilishi mumkin.",
+    groupParser: "Maxsus parserlar",
+    groupCobalt: "O'z serverimizdagi servislar",
+    colNetwork: "Tarmoq",
+    colFormats: "Kontent",
+    colMusic: "Musiqa",
+    colCircle: "Doira",
+    note: "Ro‘yxat egasi bilan tasdiqlangach yangilanadi.",
+  },
+  demo: {
+    eyebrow: "Interaktiv demo",
+    title: "Havolani tashlab ko‘ring",
+    subtitle:
+      "Bu — namuna muhiti. Havola tanlang yoki o‘zingiznikini yozing: bot xuddi Telegramda bo‘lgani kabi javob beradi.",
+    inputLabel: "Havola",
+    inputPlaceholder: "https://… havolani shu yerga joylang",
+    send: "Yuborish",
+    paste: "Namuna havola:",
+    greeting: "Salom! Havola yuboring — video, rasm yoki karuselni ajratib beraman.",
+    typing: "Bot yozmoqda…",
+    botLabel: "bot",
+    search: "Qidiruv",
+    reset: "Demoning boshidan boshlash",
+    emptyHint: "Hozircha xabarlar yo‘q. Yuqoridan namuna havola tanlang yoki o‘z havolangizni yozib “Yuborish”ni bosing.",
+    errorEmpty: "Avval havola yozing yoki namuna havolalardan birini tanlang.",
+    errorInvalid:
+      "Bu havolani taniymadim. Demo faqat ro‘yxatdagi tarmoqlardan birining havolasini qabul qiladi.",
+    resultVideo: "Video tayyor",
+    resultPhoto: "Rasm tayyor",
+    resultCarousel: "Karusel tayyor",
+    resultAudio: "Audio tayyor",
+    resultBody: "Mana, ajratilgan fayl. Bu yerda namuna muqova ko‘rsatilgan.",
+    downloadDemo: "Demo yuklash (namuna)",
+    toastDemo: "Bu demo: haqiqiy fayl Telegram botida olinadi.",
+    musicButton: "Musiqani topish",
+    musicFoundLine: "Undagi musiqa:",
+    sampleTrackArtist: "Namuna ijrochi",
+    durationSample: "0:30",
+    carouselOf: "slayd",
+    prev: "Oldingi slayd",
+    next: "Keyingi slayd",
+    openRealBot: "Haqiqiy botda ochish",
+  },
+  music: {
+    fxSlow: "Slow",
+    fxNightcore: "Nightcore",
+    fxBass: "Bass",
+    eyebrow: "Musiqa topish",
+    title: "Video ichidagi kuy — topiladi",
+    subtitle:
+      "Kuyim videodagi qo'shiqni tugma orqali topadi, nom bo'yicha SoundCloud va YouTube'dan qidiradi, ovozli xabar yoki audiodan esa qo'shiqni taniydi — muqova kartochkasi, albom, yil va janr bilan.",
+    play: "Videoni ijro etish",
+    playing: "Tinglanmoqda…",
+    listeningLabel: "Tovush to‘lqini tahlil qilinmoqda",
+    foundLabel: "Musiqa topildi",
+    foundBody: "Mana shu trek yangragan ekan. To‘liq versiyani botdan olasiz.",
+    trackTitle: "Yoz oqshomi (namuna)",
+    trackArtist: "Namuna ijrochi · 0:30 parcha",
+    retry: "Qayta tinglash",
+    note: "Tez orada Kuyim APK da atrofdagi musiqani ham eshitib topish mumkin bo‘ladi.",
+    paused: "Tanaffus",
+  },
+  circle: {
+    eyebrow: "Dumaloq video",
+    title: "Doirani o‘zingiz yasang",
+    subtitle:
+      "Ajratgichni suring — chapda oddiy video, o'ngda dumaloq kadr. Botda esa videoning ostidagi Circle tugmasi yoki /circle buyrug'i kifoya: keyingi 5 daqiqada yuborgan videoyingiz ovozi bilan dumaloq bo'lib qaytadi.",
+    sliderLabel: "Doira darajasi",
+    rectangle: "To‘rtburchak",
+    circle: "Doira",
+    dragHint: "Tutqichni torting yoki sliderni suring",
+    percentLabel: "Doiralik",
+    ready: "Botga yuborilsa, tayyor dumaloq video shu ko‘rinishda keladi.",
+  },
+  how: {
+    eyebrow: "Qanday ishlaydi",
+    title: "Uch qadam — xolos",
+    subtitle: "Ilova o‘rnatmaysiz, ro‘yxatdan o‘tmaysiz. Telegramning o‘zi yetarli.",
+    steps: [
+      {
+        title: "Havola, nom yoki ovoz yuboring",
+        body: "Instagram havolasi ham, qo'shiq nomi ham, ovozli xabar ham bo'ladi — bot tushunadi.",
+      },
+      {
+        title: "Amalni tugma orqali tanlang",
+        body: "Natija ostidagi tugmalar: fayl, musiqa, Circle, hattoki Slow, Nightcore va Bass effektlari.",
+      },
+      {
+        title: "Tayyor natijani oling",
+        body: "Fayl, topilgan trek kartochkasi (muqova, albom, yil, janr) yoki dumaloq video shu chatda keladi.",
+      },
+    ],
+  },
+  apk: {
+    eyebrow: "Kuyim APK",
+    badge: "Tez orada",
+    title: "Faqat musiqa. Har doim yonizda.",
+    subtitle:
+      "Yaqinda chiqadigan Kuyim ilovasida faqat musiqa bo‘ladi: treklarni stream qilib tinglaysiz va atrofda yangrayotgan musiqani eshitib, uning to‘liq versiyasini topasiz.",
+    featureStreamTitle: "Stream tinglash",
+    featureStreamBody: "Sevgan treklarni ilovaning o‘zida ijro eting.",
+    featureListenTitle: "Eshitib topish",
+    featureListenBody: "Atrofdagi musiqani tinglang — Kuyim nomini va to‘liq versiyasini topadi.",
+    featureFoundTitle: "To‘liq versiya",
+    featureFoundBody: "Topilgan trekni to‘liq ko‘rinishda tinglashni davom eting.",
+    listenButton: "Atrofdagini tinglash",
+    listening: "Tinglanmoqda… atrofni eshitmoqda",
+    listeningDone: "Musiqa topildi",
+    foundBody: "Mana, atrofingizda yangragan trek.",
+    trackTitle: "Yoz oqshomi (namuna)",
+    trackArtist: "Namuna ijrochi",
+    playerNow: "Hozir ijro etilmoqda",
+    playerPaused: "Tanaffus",
+    cta: "Telegram kanali orqali kuzatish",
+    note: "APK hali chiqmagan — yuklab olish tugmasi ataylab qo‘yilmagan. Chiqish yangiliklarini botda e’lon qilamiz.",
+    play: "Ijro etish",
+    pause: "To‘xtatish",
+  },
+  faq: {
+    eyebrow: "Savol-javob",
+    title: "Ko‘p so‘raladigan savollar",
+    subtitle: "Javob topolmasangiz, botning o‘ziga yozing — u yerda tezroq.",
+    items: [
+      {
+        q: "Kuyimdan qanday foydalanaman?",
+        a: "Telegramda @KuyimUZbot ni ochib, havola, qo'shiq nomi yoki ovozli xabar yuboring. Bot natijani tugmalar bilan qaytaradi — ulardan keraklisini bosasiz. Alohida ilova yoki ro'yxatdan o'tish shart emas.",
+      },
+      {
+        q: "Qaysi platformalardagi havolalar ishlaydi?",
+        a: "30 dan ortiq platforma: Instagram, YouTube, TikTok, X, Facebook, SoundCloud va boshqalar — maxsus parserlar hamda o'z serverimizdagi servislar orqali. To'g'ridan-to'g'ri media havolalar (.mp4, .jpg, .mp3) ham qabul qilinadi. Faqat ochiq postlar va kanallar ochiladi.",
+      },
+      {
+        q: "Musiqani qanday topish mumkin?",
+        a: "Uch yo'l bor: videoning ostidagi «Find the music» tugmasi qo'shiqni topadi; nom yozsangiz SoundCloud va YouTube'dan 30 tagacha natija chiqadi, eng mos qo'shiq birinchi bo'ladi; ovozli xabar yoki audio yuborsangiz, bot qo'shiqni muqova kartochkasi (albom, yil, janr) bilan taniydi.",
+      },
+      {
+        q: "Slow, Nightcore va Bass effektlari qanday ishlaydi?",
+        a: "Topilgan trek kartochkasidagi yoki javobdagi tugmalarni bosasiz — audio/video tanlangan effekt bilan qayta ishlanib yuboriladi. Buyruqlar ham bor: /slow, /nightcore, /bass.",
+      },
+      {
+        q: "Dumaloq video qanday yasaladi?",
+        a: "Videoning ostidagi Circle tugmasini bosing — yoki /circle yozib, keyingi 5 daqiqada videoni yuboring: bot uni ovozi bilan dumaloq qilib qaytaradi. /cancel rejimni bekor qiladi.",
+      },
+      {
+        q: "Cheklovlar qanday?",
+        a: "Halol cheklovlar: fayl 49 MB gacha (Telegram limiti), karusel 30 elementgacha. Yopiq akkauntlar va kanallar ochilmaydi, Instagram ba'zi postlar uchun login talab qilishi mumkin, playlist havolasidan birinchi video olinadi.",
+      },
+      {
+        q: "Havolalarim va maxfiyligim haqida nima bilish kerak?",
+        a: "Sayt faqat botga o'tish uchun havola beradi. Botga yuborgan havolalaringizga ehtiyotkorlik bilan munosabatda bo'ling: faqat ochiq postlar havolalarini yuboring. Batafsil — maxfiylik siyosatida.",
+      },
+    ],
+  },
+  cta: {
+    eyebrow: "Boshlash",
+    title: "Birinchi havolangizni yuboring",
+    subtitle: "Telegramni oching, @KuyimUZbot ga havola tashlang — qolganini bot qiladi.",
+    button: "Telegramda ochish",
+    qrLabel: "Telefon kamerasi bilan skanerlang",
+    note: "QR kod ish stolida ko‘rinadi · Mobil qurilmalarda tugmani bosing",
+  },
+  footer: {
+    tagline: "Havoladan — musiqa, video va doiraga.",
+    privacy: "Maxfiylik siyosati",
+    terms: "Foydalanish shartlari",
+    rights: "Barcha huquqlar himoyalangan.",
+    demoNote: "Sahifadagi demo va namunaviy kontentlar faqat ko‘rgazma uchun.",
+    madeFor: "Telegram boti: @KuyimUZbot",
+  },
+  legal: {
+    privacy: {
+      title: "Maxfiylik siyosati",
+      intro:
+        "Bu sahifa Kuyim Telegram botining rasmiy tanishtiruv sahifasi (kuyim.uz) uchun maxfiylik siyosati. Oxirgi yangilanish: 2026.",
+      sections: [
+        {
+          h: "Qanday ma'lumotlar ishlov beriladi",
+          p: "Sahifaning o‘zi hisob yaratmaydi va shakl ma'lumotlarini saqlamaydi. Telegram botiga yuborilgan havolalar faqat so‘ralgan amalni bajarish (faylni ajratish, musiqani topish, dumaloq video yasash) uchun ishlatiladi.",
+        },
+        {
+          h: "Havolalar va kontent",
+          p: "Faqat siz ochiq deb bilgan postlar havolalarini yuboring. Yopiq guruhlar va shaxsiy kontent havolalari bot tomonidan qayta ishlanmasligi mumkin.",
+        },
+        {
+          h: "Tashqi havolalar",
+          p: "Sahifadagi tugmalar Telegram va ijtimoiy tarmoqlarga olib borishi mumkin. U yerdagi maxfiylik qoidalari shu xizmatlarning o‘z siyosatlariga bo‘ysunadi.",
+        },
+        {
+          h: "Savollar",
+          p: "Maxfiylik bo‘yicha savollaringiz bo‘lsa, @KuyimUZbot orqali murojaat qiling.",
+        },
+      ],
+    },
+    terms: {
+      title: "Foydalanish shartlari",
+      intro:
+        "Kuyim sayti va Telegram botidan foydalanish orqali siz quyidagi shartlarga rozilik bildirasiz. Oxirgi yangilanish: 2026.",
+      sections: [
+        {
+          h: "Xizmat tavsifi",
+          p: "Kuyim foydalanuvchi yuborgan ochiq havolalardan video, rasm va karuselni ajratishda, videodagi musiqani topishda hamda dumaloq video tayyorlashda yordam beradi. Kuyim APK tez orada chiqadi va alohida e’lon qilinadi.",
+        },
+        {
+          h: "Foydalanuvchi mas’uliyati",
+          p: "Siz faqat foydalanish huquqiga ega bo‘lgan kontent havolalarini yuborishingiz kerak. Mualliflik huquqi buzilishi mumkin bo‘lgan foydalanish uchun javobgarlik foydalanuvchida qoladi.",
+        },
+        {
+          h: "Kafolatlar bo‘yicha rad etish",
+          p: "Xizmat “bo‘lganiicha” taqdim etiladi. Tarmoq qoidalari o‘zgarganda ba’zi havolalar ishlamasligi mumkin; aniq muddatlar va natijalar kafolatlanmaydi.",
+        },
+        {
+          h: "O‘zgarishlar",
+          p: "Bu shartlar vaqti-vaqti bilan yangilanishi mumkin. Eng so‘nggi versiya doimo shu sahifada joylashtiriladi.",
+        },
+      ],
+    },
+  },
+};
+
+export type Dictionary = typeof uz;
