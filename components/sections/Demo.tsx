@@ -176,7 +176,7 @@ export function Demo({ lang, t }: { lang: Locale; t: Dictionary }) {
 
   return (
     <section id="demo" className="scroll-mt-16 bg-surface" aria-labelledby="demo-title">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 lg:py-24 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
         {/* Chap: matn + havola formasi */}
         <div>
           <Eyebrow>{t.demo.eyebrow}</Eyebrow>
@@ -293,7 +293,7 @@ export function Demo({ lang, t }: { lang: Locale; t: Dictionary }) {
             {t.common.demoBadge}
           </span>
 
-          <div className="flex h-[560px] overflow-hidden rounded-2xl border border-black/20 text-white shadow-card md:h-[600px]">
+          <div className="flex h-[520px] overflow-hidden rounded-2xl border border-black/20 text-white shadow-card sm:h-[560px] md:h-[600px]">
             {/* Chatlar ro'yxati (sidebar) */}
             <aside className="hidden w-[300px] shrink-0 flex-col bg-[#17212B] md:flex" aria-hidden="true">
               <div className="px-3 pb-2 pt-3">

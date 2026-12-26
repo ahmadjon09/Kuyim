@@ -24,7 +24,7 @@ export function CirclePlayground({ t }: { t: Dictionary }) {
 
   return (
     <section id="circle" className="scroll-mt-16 bg-white" aria-labelledby="circle-title">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:py-24 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <Reveal><div>
           <div
             ref={frameRef}

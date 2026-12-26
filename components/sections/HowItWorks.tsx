@@ -109,7 +109,7 @@ export function HowItWorks({ t }: { t: Dictionary }) {
 
   return (
     <section id="how" className="scroll-mt-16 bg-surface" aria-labelledby="how-title">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-16 lg:py-24 sm:px-6">
         <div className="max-w-xl">
           <Eyebrow>{t.how.eyebrow}</Eyebrow>
           <h2 id="how-title" className="display mt-3 text-4xl leading-[1.1] text-ink">
@@ -143,7 +143,7 @@ export function HowItWorks({ t }: { t: Dictionary }) {
                   <p className="mt-3 max-w-[440px] text-lg leading-8 text-muted">{step.body}</p>
 
                   {/* Mobil: har qadamda o'z ekrani */}
-                  <div className="relative mt-8 h-[360px] overflow-hidden rounded-2xl border border-line bg-white shadow-card lg:hidden" aria-hidden>
+                  <div className="relative mt-8 h-[340px] overflow-hidden rounded-2xl border border-line bg-white shadow-card lg:hidden" aria-hidden>
                     <div className="absolute inset-0">
                       <StepScreen index={i} t={t} />
                     </div>

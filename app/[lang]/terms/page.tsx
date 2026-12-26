@@ -32,8 +32,28 @@ export default async function TermsPage({
   const t = getDictionary(lang);
   const legal = t.legal.terms;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Kuyim",
+        item: `${SITE_URL}/${lang}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: legal.title,
+        item: `${SITE_URL}/${lang}/terms/`,
+      },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header lang={lang} t={t} />
       <main id="main" className="bg-surface pb-24 pt-32">
         <article className="mx-auto max-w-3xl px-4 sm:px-6">

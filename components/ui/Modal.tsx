@@ -99,7 +99,7 @@ export function Modal({
         aria-modal="true"
         aria-label={title}
         className={cn(
-          "modal-sheet safe-pad relative flex max-h-[92dvh] w-full flex-col overflow-hidden",
+          "modal-sheet relative flex max-h-[92dvh] w-full flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]",
           "rounded-t-2xl bg-white shadow-card ring-1 ring-black/10 sm:max-w-2xl sm:rounded-2xl"
         )}
       >

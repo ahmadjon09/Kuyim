@@ -44,7 +44,7 @@ export function ApkSoon({ t }: { t: Dictionary }) {
 
   return (
     <section id="apk" className="scroll-mt-16 bg-inkdeep text-white" aria-labelledby="apk-title">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-24 sm:px-6 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-16 lg:py-24 sm:px-6 lg:grid-cols-2">
         <div>
           <div className="flex items-center gap-3">
             <span className="rounded-md bg-amber2 px-2.5 py-1 text-xs font-bold text-ink">{t.apk.badge}</span>
@@ -131,7 +131,7 @@ export function ApkSoon({ t }: { t: Dictionary }) {
                   <AudioLines className="h-4 w-4" aria-hidden />
                   {listening ? t.apk.listening : t.apk.listenButton}
                 </button>
-                <Waveform bars={14} playing={listening} barClassName="bg-white" />
+                <span className="hidden sm:block"><Waveform bars={14} playing={listening} barClassName="bg-white" /></span>
               </div>
             )}
           </div>

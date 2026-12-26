@@ -62,7 +62,7 @@ export function MusicFinder({ t }: { t: Dictionary }) {
 
   return (
     <section id="music" className="scroll-mt-16 bg-white" aria-labelledby="music-title">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:py-24 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <Reveal><div>
           <Eyebrow>{t.music.eyebrow}</Eyebrow>
           <h2 id="music-title" className="display mt-3 text-4xl leading-[1.1] text-ink">
@@ -139,7 +139,9 @@ export function MusicFinder({ t }: { t: Dictionary }) {
               <p className="truncate text-sm text-muted">{t.music.trackArtist}</p>
             </div>
             {(playing || phase === "paused" || found) && (
-              <Waveform bars={14} playing={playing} progress={progress} className="shrink-0" barClassName="bg-accent" />
+              <span className="hidden shrink-0 sm:block">
+                <Waveform bars={14} playing={playing} progress={progress} barClassName="bg-accent" />
+              </span>
             )}
             {found ? (
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-2.5 py-1.5 text-xs font-bold text-white">

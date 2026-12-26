@@ -154,3 +154,17 @@ birinchi tekshirilishi kerak bo‘lgan joy shu.
 - Demo Telegram Web dark ko'rinishiga o'tkazildi (sidebar, pufaklar, inline tugmalar,
   sinxron xabar qatori). Sinxron input ikkala formadan ham ishlaydi (bitta state).
 - Tekshiruvlar: typecheck ✓, build ✓, `qa:check` 144/144 ✓ (OG tekshiruvlari .jpg ga yangilandi).
+
+## Aylanish 6 — mobil/SEO/OG (foydalanuvchi: "mobileda footer padding buzilayapti")
+
+- **Ildiz sabab topildi:** `.safe-pad` (env-based padding) unlayered CSS sifatida
+  Tailwind `px-4` ni bosib yuborgan; safe-area 0 bo'lgan qurilmalarda padding 0 qolgan.
+  Tuzatildi: klass olib tashlandi, header/footer/bo'limlar oddiy `px-4 sm:px-6` ga o'tdi,
+  notch faqat tegishli joylarda env() bilan. QA scriptga regressiya tekshiruvi qo'shildi
+  ("safe-pad bugi yo'q").
+- Boshqa mobil tuzatishlar: py-16 (mobil bo'limlar), footer nav gap, waveformlarni
+  mobilda yashirish, Telegram oyna balandligi. (Kod-audit asosida; brauzer sinovi hali ham yo'q.)
+- SEO: viewport, lokal keywords, og:locale:alternate, googleBot direktivalari,
+  Organization/BreadcrumbList JSON-LD, PNG ikonkalar, hero fetchpriority.
+- OG v4: generatsiya qilingan foto-fon + Pillow overlay (uz/ru ko'z bilan tekshirildi ✓).
+- Tekshiruvlar: typecheck ✓, build ✓, `qa:check` ✓ (yangi tekshiruvlar bilan).

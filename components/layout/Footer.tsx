@@ -17,7 +17,7 @@ export function Footer({ lang, t, home = true }: { lang: Locale; t: Dictionary; 
 
   return (
     <footer className="bg-inkdeep text-white">
-      <div className="safe-pad mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           <div className="max-w-sm">
             <Logo />
@@ -33,7 +33,7 @@ export function Footer({ lang, t, home = true }: { lang: Locale; t: Dictionary; 
             </a>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-16 gap-y-1 sm:grid-cols-3">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-1 sm:grid-cols-3 sm:gap-x-16">
             {anchors.map((a) => (
               <a key={a.href} href={a.href} className="min-touch inline-flex items-center text-[15px] text-white/65 transition hover:text-white">
                 {a.label}

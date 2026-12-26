@@ -93,8 +93,8 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[80] border-b border-line bg-white/85 backdrop-blur">
-        <div className="safe-pad mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <header className="fixed inset-x-0 top-0 z-[80] border-b border-line bg-white/85 pt-[env(safe-area-inset-top)] backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link href={`/${lang}/`} aria-label="Kuyim" className="min-touch inline-flex items-center rounded-lg">
             <Logo dark />
           </Link>

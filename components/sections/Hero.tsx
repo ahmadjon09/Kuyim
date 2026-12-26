@@ -67,7 +67,7 @@ export function Hero({ lang: _lang, t }: { lang: Locale; t: Dictionary }) {
 
   return (
     <section className="bg-white" aria-label="Kuyim">
-      <div className="mx-auto grid max-w-6xl items-center gap-16 px-4 pb-24 pt-32 sm:px-6 lg:grid-cols-2 lg:pt-40">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-28 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:pb-24 lg:pt-40">
         <div>
           <h1 className="display animate-rise text-[42px] leading-[1.05] text-ink sm:text-6xl">
             <span className="block">{t.hero.titleLines[0]}</span>
@@ -130,8 +130,11 @@ export function Hero({ lang: _lang, t }: { lang: Locale; t: Dictionary }) {
                   <img
                     src="/images/hero-video.jpg"
                     alt={t.hero.subtitle}
+                    width={1080}
+                    height={1920}
+                    fetchPriority="high"
+                    decoding="async"
                     className="animate-photo h-full w-full object-cover"
-                    loading="eager"
                   />
                 </div>
                 {/* Sichqoncha yorug'ligi */}

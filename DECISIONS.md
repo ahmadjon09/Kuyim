@@ -155,3 +155,21 @@ va haqiqiy Telegram view so'radi:
   sarlavhada "yozmoqda…" holati, media ostida inline tugmalar va
   ishlaydigan xabar qatori (chap forma bilan sinxron; yozilsa mic → send belgisi).
   Ranglar Telegram dark temasidan olingan (`#17212B`, `#0E1621`, `#182533`, `#2B5278`).
+
+## 13. v4 — mobil tuzatishlar, SEO kuchaytirish, foto-OG (2026-12-26)
+
+- **Mobil padding bugi topildi va tuzatildi:** `.safe-pad` klassi (header/footer/modalda)
+  unlayered CSS sifatida Tailwind'ning `px-4` sini bosib, `env()` 0 bo'lgan telefonlarda
+  paddingni yo'qqa chiqarardi — shuning uchun footer mobilda "buzilgan" ko'rinardi.
+  `.safe-pad` butunlay olib tashlandi; notch faqat `padding-top: env(safe-area-inset-top)`
+  (header) va `padding-bottom: env(...)` (modal) orqali hisobga olinadi.
+- Qo'shimcha mobil tuzatishlar: bo'lim paddinglari `py-16 lg:py-24`, footer nav oralig'i
+  kichik ekranda torroq, Music/APK waveformlari mobilda yashirildi (joy yetishmasligi),
+  Telegram oyna balandligi mobilda 520px.
+- **SEO kuchaytirildi:** `viewport` (theme-color), tilga mos keywords,
+  `og:locale:alternate` (qolgan 4 til), `robots.googleBot` (max-image-preview: large),
+  boyitilgan JSON-LD (Organization + logo + sameAs + featureList), huquqiy sahifalarda
+  BreadcrumbList, PNG app-ikonkalar (192/512/180), hero rasmga `fetchpriority=high` + o'lchamlar.
+- **OG rasmlar v4:** alohida fotoreal fon (`public/images/og-bg.jpg`, generatsiya qilingan)
+  ustiga Pillow bilan matn qayta chizildi (chap gradient + badge + sarlavha + izoh).
+  Natija: `public/og/*.jpg` (1200x630, ~160 KB). `uz` va `ru` variantlari ko'z bilan tasdiqlandi.

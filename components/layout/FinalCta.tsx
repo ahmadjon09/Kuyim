@@ -7,7 +7,7 @@ import { Eyebrow } from "@/components/sections/SectionHead";
 export function FinalCta({ t }: { t: Dictionary }) {
   return (
     <section className="bg-surface" aria-labelledby="cta-title">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-24 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-16 lg:py-24 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-xl">
           <Eyebrow>{t.cta.eyebrow}</Eyebrow>
           <h2 id="cta-title" className="display mt-3 text-4xl leading-[1.1] text-ink">

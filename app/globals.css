@@ -185,10 +185,6 @@ input[type="range"].kuyim-range:disabled {
   .eq-playing .eq-bar { transform: scaleY(0.7); }
 }
 
-.safe-pad {
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
-}
 .min-touch {
   min-height: 44px;
   min-width: 44px;

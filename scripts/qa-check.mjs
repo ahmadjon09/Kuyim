@@ -28,6 +28,9 @@ for (const lang of LOCALES) {
     check(html.includes("<title>") && html.includes("Kuyim"), `${file} title`);
     check(/<h1[^>]*>/.test(html), `${file} bitta h1 borligi (mavjudligi)`);
     check((html.match(/<h1[\s>]/g) ?? []).length === 1, `${file} aynan bitta h1`);
+    if (page !== "") {
+      check(html.includes("BreadcrumbList"), `${file} BreadcrumbList JSON-LD`);
+    }
   }
 }
 
@@ -46,6 +49,9 @@ for (const lang of LOCALES) {
     catch { check(false, `${lang} JSON-LD yaroqli`); }
   }
   check(!html.includes("price"), `${lang} da soxta narx yo'q`);
+  check(html.includes('og:locale:alternate'), `${lang} og:locale:alternate`);
+  check(html.includes("apple-touch-icon"), `${lang} apple-touch-icon`);
+  check(!html.includes("safe-pad"), `${lang} safe-pad bugi yo'q (mobil padding)`);
 }
 
 // 3) Ichki havolalar buzilmagan (statik fayl mavjudligi)
@@ -70,6 +76,10 @@ for (const lang of LOCALES) {
 check(existsSync(join(OUT, "index.html")), "root index.html (redirect) mavjud");
 check(read("index.html").includes("/uz/"), "root /uz/ ga yo'naltiradi");
 check(existsSync(join(OUT, "qr-kuyim.svg")), "QR SVG mavjud");
+for (const iconFile of ["icon-512.png", "icon-192.png", "apple-touch-icon.png"]) {
+  const f = join(OUT, iconFile);
+  check(existsSync(f) && statSync(f).size > 4000, `${iconFile} mavjud`);
+}
 const qr = read("qr-kuyim.svg");
 check(qr.length > 500, "QR SVG mazmuni bor");
 for (const lang of LOCALES) {

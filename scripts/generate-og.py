@@ -1,27 +1,26 @@
 #!/usr/bin/env python3
-"""OG rasmlar (1200x630 JPG) generatsiyasi: uz/ru/en/tr/kk. v3 — foto bilan.
+"""OG rasmlar (1200x630 JPG): haqiqiy foto fon + ustiga chizilgan matn (uz/ru/en/tr/kk).
 
-Dizayn: chapda matn (oq + kulrang davomi), o'ngda real foto (hero-video)
-va uning ustiga kichik konsert kartasi. Ishlatish:
-  pip install pillow  ->  python3 scripts/generate-og.py
-Chiqish: public/og/<lang>.jpg  (rasmlar: public/images/*.jpg)
+Fon: public/images/og-bg.jpg (generatsiya qilingan foto, chap tomonda bo'sh joy).
+Ustiga chiziladi: chapdan qorong'i gradient + badge + sarlavha + izoh + kuyim.uz.
+Ishlatish: pip install pillow  ->  python3 scripts/generate-og.py
+Chiqish: public/og/<lang>.jpg
 """
 import os
 
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1200, 630
-BG = (14, 19, 25)
 WHITE = (255, 255, 255)
-GREY = (139, 149, 161)
-MUTED = (167, 176, 188)
+GREY = (195, 202, 211)
+MUTED = (178, 186, 196)
 VIOLET = (91, 61, 245)
 CORAL = (229, 72, 77)
 AMBER = (255, 176, 32)
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 OUT_DIR = os.path.join(ROOT, "public", "og")
-IMG_DIR = os.path.join(ROOT, "public", "images")
+BG_PATH = os.path.join(ROOT, "public", "images", "og-bg.jpg")
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
@@ -54,7 +53,6 @@ def font(size, bold=True):
 
 
 def crop_cover(img, tw, th):
-    """Rasmni tw x th ga to'ldirib kesish (center crop)."""
     iw, ih = img.size
     scale = max(tw / iw, th / ih)
     nw, nh = int(iw * scale + 0.5), int(ih * scale + 0.5)
@@ -64,56 +62,45 @@ def crop_cover(img, tw, th):
     return resized.crop((x, y, x + tw, y + th))
 
 
-def rounded_photo(path, w, h, radius):
-    img = crop_cover(Image.open(path).convert("RGB"), w, h)
-    mask = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w, h], radius=radius, fill=255)
-    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    out.paste(img, (0, 0), mask)
-    return out
-
-
 def make(lang, data):
-    img = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(img, "RGBA")
+    base = crop_cover(Image.open(BG_PATH).convert("RGB"), W, H)
 
-    # O'ngdagi asosiy foto
-    photo = rounded_photo(os.path.join(IMG_DIR, "hero-video.jpg"), 396, 502, 28)
-    img.paste(photo, (740, 64), photo)
-    d.rounded_rectangle([740, 64, 740 + 396, 64 + 502], radius=28, outline=(255, 255, 255, 70), width=2)
-
-    # Ustiga kichik konsert kartasi (biroq qiyalanadi)
-    card = rounded_photo(os.path.join(IMG_DIR, "concert.jpg"), 320, 200, 20)
-    card = card.rotate(-4, expand=True, resample=Image.BICUBIC)
-    img.paste(card, (618, 378), card)
+    # Chapdan o'ngga so'nadigan qorong'i gradient (matn o'qilishi uchun)
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    for x in range(0, 800):
+        alpha = int(165 * max(0.0, 1 - x / 800) ** 1.15)
+        od.line([(x, 0), (x, H)], fill=(7, 9, 13, alpha))
+    img = Image.alpha_composite(base.convert("RGBA"), overlay).convert("RGB")
+    d = ImageDraw.Draw(img)
 
     # Badge
     badge = "TELEGRAM BOT  ·  @KUYIMUZBOT"
     bf = font(20)
     bw = d.textlength(badge, font=bf) + 34
-    d.rounded_rectangle([64, 64, 64 + bw, 108], radius=22, outline=(255, 255, 255, 90), width=2)
+    d.rounded_rectangle([64, 64, 64 + bw, 108], radius=22, outline=(255, 255, 255, 110), width=2)
     d.text((81, 76), badge, font=bf, fill=WHITE)
 
-    # Sarlavha: birinchi satr oq, qolganlari kulrang (Linear uslubi)
-    y = 156
+    # Sarlavha
+    y = 152
     colors = [WHITE, GREY, GREY]
     for line, color in zip(data["lines"], colors):
-        d.text((64, y), line, font=font(52), fill=color)
-        y += 70
+        d.text((64, y), line, font=font(54), fill=color)
+        y += 66
 
     # Izoh
     sub_f = font(26, bold=False)
     words, lines, cur = data["sub"].split(), [], ""
     for word in words:
         trial = f"{cur} {word}".strip()
-        if d.textlength(trial, font=sub_f) > 540:
+        if d.textlength(trial, font=sub_f) > 560:
             lines.append(cur)
             cur = word
         else:
             cur = trial
     if cur:
         lines.append(cur)
-    y += 10
+    y += 12
     for line in lines:
         d.text((64, y), line, font=sub_f, fill=MUTED)
         y += 36
@@ -123,12 +110,12 @@ def make(lang, data):
     bx = 64 + d.textlength("kuyim.uz", font=font(34)) + 26
     for i, h in enumerate([14, 26, 18, 32, 22, 12, 24, 16]):
         c = [VIOLET, CORAL, AMBER][i % 3]
-        d.rounded_rectangle([bx, 564 - h / 2, bx + 9, 564 + h / 2], radius=4, fill=c + (255,))
+        d.rounded_rectangle([bx, 564 - h / 2, bx + 9, 564 + h / 2], radius=4, fill=c)
         bx += 20
 
     os.makedirs(OUT_DIR, exist_ok=True)
     out = os.path.join(OUT_DIR, f"{lang}.jpg")
-    img.save(out, "JPEG", quality=86, optimize=True)
+    img.save(out, "JPEG", quality=87, optimize=True)
     print("OG tayyor:", out)
 
 

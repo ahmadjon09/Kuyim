@@ -25,7 +25,7 @@ export function Faq({ t }: { t: Dictionary }) {
   return (
     <section id="faq" className="scroll-mt-16 bg-white" aria-labelledby="faq-title">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6">
+      <div className="mx-auto max-w-3xl px-4 py-16 lg:py-24 sm:px-6">
         <Eyebrow>{t.faq.eyebrow}</Eyebrow>
         <h2 id="faq-title" className="display mt-3 text-4xl leading-[1.1] text-ink">
           {t.faq.title}

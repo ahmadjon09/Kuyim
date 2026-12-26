@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { BOT_URL, SITE_URL, isLocale } from "@/lib/config/site";
+import { BOT_URL, LOCALE_CODES, SITE_URL, isLocale } from "@/lib/config/site";
 import { getDictionary } from "@/lib/i18n";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -27,9 +27,19 @@ export default async function HomePage({
     "@graph": [
       {
         "@type": "WebSite",
+        "@id": `${SITE_URL}/${lang}/#website`,
         name: "Kuyim",
         url: `${SITE_URL}/${lang}/`,
         inLanguage: lang,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Kuyim",
+        url: SITE_URL,
+        logo: `${SITE_URL}/icon.svg`,
+        sameAs: [BOT_URL],
       },
       {
         "@type": "SoftwareApplication",
@@ -39,7 +49,15 @@ export default async function HomePage({
         url: BOT_URL,
         description: t.meta.description,
         inLanguage: lang,
-        author: { "@type": "Organization", name: "Kuyim", url: SITE_URL },
+        author: { "@id": `${SITE_URL}/#organization` },
+        featureList: [
+          t.hero.kinds[0],
+          t.hero.kinds[1],
+          t.hero.kinds[2],
+          t.hero.kinds[3],
+          t.hero.kinds[4],
+        ],
+        inLanguageList: LOCALE_CODES,
       },
     ],
   };
