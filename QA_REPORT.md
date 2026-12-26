@@ -168,3 +168,12 @@ birinchi tekshirilishi kerak bo‘lgan joy shu.
   Organization/BreadcrumbList JSON-LD, PNG ikonkalar, hero fetchpriority.
 - OG v4: generatsiya qilingan foto-fon + Pillow overlay (uz/ru ko'z bilan tekshirildi ✓).
 - Tekshiruvlar: typecheck ✓, build ✓, `qa:check` ✓ (yangi tekshiruvlar bilan).
+
+## Aylanish 7 (v5) — bot faktlari selektiv integratsiya
+
+- networks.ts: 25 platforma, 2 guruh (parser/cobalt); BrandIcon fallback (Rutube/Newgrounds/Streamable).
+- Demo: SoundCloud namuna + audio natija + Circle tugmasi.
+- MusicFinder: topilganda Slow/Nightcore/Bass tugmalari.
+- 5 til lug'atlari: subtitle lar, 3 qadam, 7 FAQ, formatsAudio/resultAudio, guruh nomlari.
+- Tekshirildi: typecheck ✓; build ✓; qa:check 172/172 ✓; out HTML grep (SoundCloud/Nightcore/49 MB mavjud); preview 200.
+- Tekshirilmadi: brauzer sinovlari (sandboxda brauzer yo'q) — modal jadval, tugma holatlari faqat kod orqali tasdiqlangan.

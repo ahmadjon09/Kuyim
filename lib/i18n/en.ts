@@ -29,6 +29,7 @@ export const en: Dictionary = {
     formatsVideo: "Video",
     formatsPhoto: "Photo",
     formatsCarousel: "Carousel",
+    formatsAudio: "Audio",
     capMusic: "Music finder",
     capCircle: "Circle video",
   },
@@ -40,7 +41,7 @@ export const en: Dictionary = {
     ctaPrimary: "Open in Telegram",
     ctaSecondary: "Watch the live demo",
     note: "No sign-up · Just send a link",
-    kinds: ["Video", "Photo", "Carousel", "Music", "Circle video"],
+    kinds: ["Video", "Photo", "Carousel", "Music search", "Song recognition", "Circle video"],
     phoneGreeting: "Drop a link right here",
     phoneMusicFound: "Music found",
     phoneSampleTrack: "Sample track · Kuyim",
@@ -50,11 +51,13 @@ export const en: Dictionary = {
     eyebrow: "Networks",
     title: "Links from which networks?",
     subtitle:
-      "Kuyim works with public links from popular networks. The full list and feature table are right here.",
+      "Works with public links from 30+ platforms — through dedicated parsers and services on our own servers. Direct media links (.mp4, .jpg, .mp3) are supported too.",
     viewAll: "All networks & features",
     modalTitle: "Networks & features",
     modalIntro:
-      "The table below reflects the current plan. Bot features may vary by network.",
+      "Platforms are split into two groups: dedicated parsers (the most reliable route) and services hosted on our own servers. Features may vary by platform.",
+    groupParser: "Dedicated parsers",
+    groupCobalt: "Services on our servers",
     colNetwork: "Network",
     colFormats: "Content",
     colMusic: "Music",
@@ -82,6 +85,7 @@ export const en: Dictionary = {
     resultVideo: "Video ready",
     resultPhoto: "Photo ready",
     resultCarousel: "Carousel ready",
+    resultAudio: "Audio ready",
     resultBody: "Here's the extracted file. A sample cover is shown here.",
     downloadDemo: "Download (demo)",
     toastDemo: "This is a demo: the real file is in the Telegram bot.",
@@ -95,10 +99,13 @@ export const en: Dictionary = {
     openRealBot: "Open in the real bot",
   },
   music: {
+    fxSlow: "Slow",
+    fxNightcore: "Nightcore",
+    fxBass: "Bass",
     eyebrow: "Music finder",
     title: "The tune inside a video — found",
     subtitle:
-      "Kuyim listens to the music in a video and finds its title and artist. Press “Play” and watch:",
+      "Kuyim finds the song in a video with one tap, searches by title on SoundCloud and YouTube, and recognises a track from a voice message or audio — with a cover card showing album, year and genre.",
     play: "Play the video",
     playing: "Listening…",
     listeningLabel: "Analysing the sound wave",
@@ -114,7 +121,7 @@ export const en: Dictionary = {
     eyebrow: "Circle video",
     title: "Make the circle yourself",
     subtitle:
-      "Move the slider or drag the corner handle — watch a plain video turn into a circle video. That's exactly what the bot does to any video.",
+      "Drag the divider — plain video on the left, circle frame on the right. In the bot, the Circle button under a video or the /circle command is enough: your next video within 5 minutes comes back as a circle with sound.",
     sliderLabel: "Circle amount",
     rectangle: "Rectangle",
     circle: "Circle",
@@ -128,16 +135,16 @@ export const en: Dictionary = {
     subtitle: "No app to install, no sign-up. Telegram alone is enough.",
     steps: [
       {
-        title: "Copy the link",
-        body: "Copy the link to a video, photo or carousel you like from a social network.",
+        title: "Send a link, a title or a voice note",
+        body: "An Instagram link, a song title or a voice message — the bot understands all of them.",
       },
       {
-        title: "Send it to the bot",
-        body: "Drop the link to @KuyimUZbot and pick an action: file, music or circle video.",
+        title: "Pick an action by button",
+        body: "Buttons under the result: file, music, Circle, even Slow, Nightcore and Bass effects.",
       },
       {
-        title: "Get the result",
-        body: "The bot sends the extracted file, the found music or the circle video right in this chat.",
+        title: "Get the finished result",
+        body: "The file, a found-track card (cover, album, year, genre) or a circle video — right in this chat.",
       },
     ],
   },
@@ -173,23 +180,27 @@ export const en: Dictionary = {
     items: [
       {
         q: "How do I use Kuyim?",
-        a: "Open @KuyimUZbot in Telegram, send a link into the chat and choose one of the bot's actions. No separate app or sign-up is required.",
+        a: "Open @KuyimUZbot in Telegram and send a link, a song title or a voice message. The bot replies with buttons — tap the one you need. No separate app or sign-up required.",
       },
       {
-        q: "Which networks' links work?",
-        a: "Public links from the popular networks listed in the “Networks” section are accepted. Private posts and story links may not work.",
+        q: "Which platforms' links work?",
+        a: "30+ platforms: Instagram, YouTube, TikTok, X, Facebook, SoundCloud and more — via dedicated parsers and services on our own servers. Direct media links (.mp4, .jpg, .mp3) work too. Only public posts and channels open.",
       },
       {
-        q: "How do you find the music in a video?",
-        a: "The bot analyses the video's audio track and returns the matching track with its title and artist. The music demo on this page runs on sample content.",
+        q: "How can I find music?",
+        a: "Three ways: the «Find the music» button under a video finds its song; by title you get up to 30 results from SoundCloud and YouTube, best match first; a voice message or audio file is recognised with a cover card (album, year, genre).",
       },
       {
-        q: "What is a circle video and how is it made?",
-        a: "A circle video looks great inside a round profile or story frame. You send any video to the bot, and it prepares it in circle form.",
+        q: "How do Slow, Nightcore and Bass effects work?",
+        a: "Tap the button on the track card or reply — the audio/video is processed and sent back with the chosen effect. Commands work too: /slow, /nightcore, /bass.",
       },
       {
-        q: "When will Kuyim APK be released?",
-        a: "The APK is still in the “coming soon” stage: music streaming and recognising music around you. No exact date yet — follow the news in the Telegram bot.",
+        q: "How do I make a circle video?",
+        a: "Tap Circle under a video — or type /circle and send a video within 5 minutes: the bot returns it as a circle with sound. /cancel cancels the mode.",
+      },
+      {
+        q: "What are the limits?",
+        a: "Honest limits: files up to 49 MB (Telegram's limit), carousels up to 30 items. Private accounts and channels don't open, Instagram may require login for some posts, and a playlist link takes the first video.",
       },
       {
         q: "What should I know about my links and privacy?",

@@ -29,6 +29,7 @@ export const tr: Dictionary = {
     formatsVideo: "Video",
     formatsPhoto: "Fotoğraf",
     formatsCarousel: "Carousel",
+    formatsAudio: "Ses",
     capMusic: "Müzik bulma",
     capCircle: "Daire video",
   },
@@ -40,7 +41,7 @@ export const tr: Dictionary = {
     ctaPrimary: "Telegram'da aç",
     ctaSecondary: "Canlı demoyu izle",
     note: "Kayıt gerekmez · Bağlantı göndermek yeterli",
-    kinds: ["Video", "Fotoğraf", "Carousel", "Müzik", "Daire video"],
+    kinds: ["Video", "Fotoğraf", "Carousel", "Müzik arama", "Şarkı tanıma", "Daire video"],
     phoneGreeting: "Bağlantıyı buraya bırakın",
     phoneMusicFound: "Müzik bulundu",
     phoneSampleTrack: "Örnek parça · Kuyim",
@@ -50,11 +51,13 @@ export const tr: Dictionary = {
     eyebrow: "Ağlar",
     title: "Hangi ağların bağlantıları?",
     subtitle:
-      "Kuyim, popüler ağlardaki herkese açık bağlantılarla çalışır. Tam liste ve özellik tablosu burada.",
+      "Özel ayrıştırıcılar ve kendi sunucularımızdaki servisler aracılığıyla 30'dan fazla platformdaki herkese açık bağlantılarla çalışır. Doğrudan medya bağlantıları (.mp4, .jpg, .mp3) da desteklenir.",
     viewAll: "Tüm ağlar ve özellikler",
     modalTitle: "Ağlar ve özellikler",
     modalIntro:
-      "Aşağıdaki tablo mevcut planı yansıtır. Bot özellikleri ağdan ağa değişebilir.",
+      "Platformalar iki gruba ayrılır: özel ayrıştırıcılar (en güvenilir yol) ve kendi sunucularımızdaki servisler. Özellikler platforma göre değişebilir.",
+    groupParser: "Özel ayrıştırıcılar",
+    groupCobalt: "Sunucumuzdaki servisler",
     colNetwork: "Ağ",
     colFormats: "İçerik",
     colMusic: "Müzik",
@@ -82,6 +85,7 @@ export const tr: Dictionary = {
     resultVideo: "Video hazır",
     resultPhoto: "Fotoğraf hazır",
     resultCarousel: "Carousel hazır",
+    resultAudio: "Ses hazır",
     resultBody: "İşte ayrılmış dosya. Burada örnek kapak gösteriliyor.",
     downloadDemo: "İndir (demo)",
     toastDemo: "Bu bir demo: gerçek dosya Telegram botundadır.",
@@ -95,10 +99,13 @@ export const tr: Dictionary = {
     openRealBot: "Gerçek botta aç",
   },
   music: {
+    fxSlow: "Slow",
+    fxNightcore: "Nightcore",
+    fxBass: "Bass",
     eyebrow: "Müzik bulma",
     title: "Videonun içindeki ezgi — bulunur",
     subtitle:
-      "Kuyim videodaki müziği dinler ve adını ile sanatçısını bulur. “Oynat”a basıp süreci izleyin:",
+      "Kuyim videodaki şarkıyı düğmeyle bulur, ada göre SoundCloud ve YouTube'da arar ve sesli mesajdan ya da sesten parçayı tanır — kapak kartı, albüm, yıl ve tür ile.",
     play: "Videoyu oynat",
     playing: "Dinleniyor…",
     listeningLabel: "Ses dalgası analiz ediliyor",
@@ -114,7 +121,7 @@ export const tr: Dictionary = {
     eyebrow: "Daire video",
     title: "Daireyi kendiniz yapın",
     subtitle:
-      "Kaydırıcıyı hareket ettirin veya köşe tutamacını çekin — düz bir videonun nasıl daire videoya dönüştüğüne bakın. Bot da her video için aynısını yapar.",
+      "Ayırıcıyı sürükleyin — solda düz video, sağda daire kare. Botta videonun altındaki Daire düğmesi veya /circle komutu yeterli: sonraki 5 dakika içinde gönderdiğiniz video sesiyle daire olarak döner.",
     sliderLabel: "Daire düzeyi",
     rectangle: "Dikdörtgen",
     circle: "Daire",
@@ -128,16 +135,16 @@ export const tr: Dictionary = {
     subtitle: "Uygulama kurmazsınız, kaydolmazsınız. Telegram'ın kendisi yeterli.",
     steps: [
       {
-        title: "Bağlantıyı kopyalayın",
-        body: "Bir sosyal ağdan beğendiğiniz videonun, fotoğrafın veya carousel'in bağlantısını kopyalayın.",
+        title: "Bağlantı, isim veya ses gönderin",
+        body: "Instagram bağlantısı da, şarkı adı da, sesli mesaj da olur — bot hepsini anlar.",
       },
       {
-        title: "Bota gönderin",
-        body: "Bağlantıyı @KuyimUZbot'a bırakın ve eylemi seçin: dosya, müzik veya daire video.",
+        title: "Eylemi düğmeyle seçin",
+        body: "Sonucun altındaki düğmeler: dosya, müzik, Daire ve hatta Slow, Nightcore, Bass efektleri.",
       },
       {
         title: "Hazır sonucu alın",
-        body: "Bot ayrılmış dosyayı, bulunan müziği veya daire videoyu bu sohbetin içinde gönderir.",
+        body: "Dosya, bulunan parça kartı (kapak, albüm, yıl, tür) veya daire video bu sohbette gelir.",
       },
     ],
   },
@@ -173,23 +180,27 @@ export const tr: Dictionary = {
     items: [
       {
         q: "Kuyim'i nasıl kullanırım?",
-        a: "Telegram'da @KuyimUZbot'u açın, bağlantıyı sohbete gönderin ve botun sunduğu eylemlerden birini seçin. Ayrı uygulama veya kayıt gerekmez.",
+        a: "Telegram'da @KuyimUZbot'u açın ve bağlantı, şarkı adı veya sesli mesaj gönderin. Bot düğmelerle yanıt verir — ihtiyacınız olanı basarsınız. Ayrı uygulama veya kayıt gerekmez.",
       },
       {
-        q: "Hangi ağların bağlantıları çalışır?",
-        a: "“Ağlar” bölümünde listelenen popüler ağların herkese açık bağlantıları kabul edilir. Gizli (private) gönderiler ve hikâye bağlantıları çalışmayabilir.",
+        q: "Hangi platformların bağlantıları çalışır?",
+        a: "30'dan fazla platform: Instagram, YouTube, TikTok, X, Facebook, SoundCloud ve diğerleri — özel ayrıştırıcılar ve kendi sunucularımızdaki servisler aracılığıyla. Doğrudan medya bağlantıları (.mp4, .jpg, .mp3) da çalışır. Yalnızca herkese açık gönderiler ve kanallar açılır.",
       },
       {
-        q: "Videonun içindeki müziği nasıl buluyorsunuz?",
-        a: "Bot videonun ses yolunu analiz eder ve uygun parçayı adı ile sanatçısıyla döndürür. Bu sayfadaki müzik demosu örnek içerikle çalışır.",
+        q: "Müziği nasıl bulabilirim?",
+        a: "Üç yolu var: videonun altındaki «Find the music» düğmesi şarkıyı bulur; ada göre SoundCloud ve YouTube'dan 30'a kadar sonuç gelir, en uygun şarkı ilk sıradadır; sesli mesajı veya sesi gönderirseniz bot parçayı kapak kartıyla (albüm, yıl, tür) tanır.",
       },
       {
-        q: "Daire video nedir ve nasıl yapılır?",
-        a: "Daire video, profil veya hikâye dairesi içinde güzel görünür. Herhangi bir videoyu bota gönderirsiniz, bot onu daire biçiminde hazırlar.",
+        q: "Slow, Nightcore ve Bass efektleri nasıl çalışır?",
+        a: "Parça kartındaki veya yanıttaki düğmeye basın — ses/video seçilen efektle işlenip gönderilir. Komutlar da çalışır: /slow, /nightcore, /bass.",
       },
       {
-        q: "Kuyim APK ne zaman çıkacak?",
-        a: "APK şu an “yakında” aşamasında: içinde yalnızca müzik stream'i ve çevredeki müziği duyup bulma olacak. Kesin tarih yok — haberleri Telegram botundan takip edin.",
+        q: "Daire video nasıl yapılır?",
+        a: "Videonun altındaki Daire düğmesine basın — veya /circle yazıp 5 dakika içinde videoyu gönderin: bot onu sesiyle daire olarak döndürür. /cancel modu iptal eder.",
+      },
+      {
+        q: "Kısıtlamalar nelerdir?",
+        a: "Dürüst kısıtlamalar: dosya 49 MB'a kadar (Telegram sınırı), carousel 30 öğeye kadar. Gizli hesaplar ve kanallar açılmaz, Instagram bazı gönderiler için giriş isteyebilir, oynatma listesinden ilk video alınır.",
       },
       {
         q: "Bağlantılarım ve gizliliğim hakkında ne bilmeliyim?",

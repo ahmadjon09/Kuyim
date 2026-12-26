@@ -173,3 +173,17 @@ va haqiqiy Telegram view so'radi:
 - **OG rasmlar v4:** alohida fotoreal fon (`public/images/og-bg.jpg`, generatsiya qilingan)
   ustiga Pillow bilan matn qayta chizildi (chap gradient + badge + sarlavha + izoh).
   Natija: `public/og/*.jpg` (1200x630, ~160 KB). `uz` va `ru` variantlari ko'z bilan tasdiqlandi.
+
+## 14. v5 — bot faktlari selektiv kiritildi (2026-12-26)
+
+Foydalanuvchi botning to'liq tavsifini yubordi va "hammasini websitega yozib qoyma, keragini ol" dedi. Qabul qilindi:
+
+- **Platformalar**: `lib/config/networks.ts` 6 tadan 25 taga kengaytirildi — maxsus parserlar (Instagram+Stories, YouTube, SoundCloud, X, Facebook, Telegram ochiq kanallar, Pinterest, Threads, Bluesky, Mastodon, Tumblr, Reddit, Imgur) va o'z serverimizdagi servislar (TikTok, Dailymotion, Vimeo, Twitch, Snapchat, Bilibili, VK, OK.ru, Rutube, Newgrounds, Streamable, Loom). Jadval modaldagi 2 guruhga ajratildi; Cobalt nomi sayt matnida ishlatilmadi («o'z serverimizdagi servislar»).
+- **Musiqa**: subtitle ga 3 yo'l (tugma, nom bo'yicha qidiruv, ovozli xabardan tanish + muqova kartochkasi); MusicFinder topilgach Slow/Nightcore/Bass tugmalari (bosiladigan, `aria-pressed`).
+- **Circle**: subtitle ga `/circle` 5 daqiqalik rejim; demoga Circle inline tugmasi (faqat circle qo'llovchi video tarmoqlarida).
+- **Demo**: SoundCloud namuna tugmasi + audio natija turi (yangi `resultAudio`).
+- **FAQ**: 4 tadan 7 taga — effektlar, cheklovlar (49 MB, 30 element, yopiq akkauntlar, Instagram login, playlist), maxfiylik eslatmasi qo'shildi. Halol cheklovlar yashirilmadi.
+- **Ikonkalar**: Simple Icons da bo'lmagan Rutube/Newgrounds/Streamable uchun bosh harfli fallback (BrandIcon).
+- **Olib tashlandi / yozilmadi**: buyruqlar jadvali, inline rejim, sticker/gif/qr/roll o'yinlari, `/info` va h.k. — saytga kerak emas; botning o'zi aytadi. Bot UI 3 tilde degan da'vo ham ko'chirilmedi (sayt 5 til — botda yetishmaydigan tillar foydalanuvchini chalkashtiradi).
+
+Tekshiruv: typecheck ✓, build ✓ (22 sahifa), qa:check 172/172 ✓, render HTML da faktlar tasdiqlandi (uz/en).

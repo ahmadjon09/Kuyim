@@ -28,6 +28,7 @@ export const uz = {
     formatsVideo: "Video",
     formatsPhoto: "Rasm",
     formatsCarousel: "Karusel",
+    formatsAudio: "Audio",
     capMusic: "Musiqa topish",
     capCircle: "Doiraviy video",
   },
@@ -39,7 +40,7 @@ export const uz = {
     ctaPrimary: "Telegramda ochish",
     ctaSecondary: "Jonli demoni ko‘rish",
     note: "Ro‘yxatdan o‘tish yo‘q · Havola yuborish kifoya",
-    kinds: ["Video", "Rasm", "Karusel", "Musiqa", "Doiraviy video"],
+    kinds: ["Video", "Rasm", "Karusel", "Musiqa qidiruv", "Qo'shiq tanish", "Doiraviy video"],
     phoneGreeting: "Havolani shu yerga tashlang",
     phoneMusicFound: "Musiqa topildi",
     phoneSampleTrack: "Namuna trek · Kuyim",
@@ -49,11 +50,13 @@ export const uz = {
     eyebrow: "Tarmoqlar",
     title: "Qaysi havolalardan?",
     subtitle:
-      "Kuyim mashhur tarmoqlardagi ochiq havolalar bilan ishlaydi. To‘liq ro‘yxat va imkoniyatlar jadvali — shu yerda.",
+      "Maxsus parserlar va o'z serverimizdagi servislar orqali 30 dan ortiq platformadagi ochiq havolalar bilan ishlaydi. To'g'ridan-to'g'ri media havolalar (.mp4, .jpg, .mp3) ham qabul qilinadi.",
     viewAll: "Barcha tarmoqlar va imkoniyatlar",
     modalTitle: "Tarmoqlar va imkoniyatlar",
     modalIntro:
-      "Quyidagi jadval hozirgi rejamizni aks ettiradi. Bot imkoniyatlari tarmoqdan tarmoqqa farq qilishi mumkin.",
+      "Platformalar ikki guruhga bo'lingan: maxsus parserlar (eng ishonchli yo'l) va o'z serverimizdagi servislar. Imkoniyatlar platformaga qarab farq qilishi mumkin.",
+    groupParser: "Maxsus parserlar",
+    groupCobalt: "O'z serverimizdagi servislar",
     colNetwork: "Tarmoq",
     colFormats: "Kontent",
     colMusic: "Musiqa",
@@ -81,6 +84,7 @@ export const uz = {
     resultVideo: "Video tayyor",
     resultPhoto: "Rasm tayyor",
     resultCarousel: "Karusel tayyor",
+    resultAudio: "Audio tayyor",
     resultBody: "Mana, ajratilgan fayl. Bu yerda namuna muqova ko‘rsatilgan.",
     downloadDemo: "Demo yuklash (namuna)",
     toastDemo: "Bu demo: haqiqiy fayl Telegram botida olinadi.",
@@ -94,10 +98,13 @@ export const uz = {
     openRealBot: "Haqiqiy botda ochish",
   },
   music: {
+    fxSlow: "Slow",
+    fxNightcore: "Nightcore",
+    fxBass: "Bass",
     eyebrow: "Musiqa topish",
     title: "Video ichidagi kuy — topiladi",
     subtitle:
-      "Kuyim videodagi musiqani tinglab, uning nomini va ijrochisini topib beradi. “Ijro etish”ni bosib, jarayonni ko‘ring:",
+      "Kuyim videodagi qo'shiqni tugma orqali topadi, nom bo'yicha SoundCloud va YouTube'dan qidiradi, ovozli xabar yoki audiodan esa qo'shiqni taniydi — muqova kartochkasi, albom, yil va janr bilan.",
     play: "Videoni ijro etish",
     playing: "Tinglanmoqda…",
     listeningLabel: "Tovush to‘lqini tahlil qilinmoqda",
@@ -113,7 +120,7 @@ export const uz = {
     eyebrow: "Dumaloq video",
     title: "Doirani o‘zingiz yasang",
     subtitle:
-      "Sliderni suring yoki burchak tutqichini torting — oddiy video qanday dumaloq videoga aylanishini ko‘ring. Xuddi shuni bot har qanday video uchun qiladi.",
+      "Ajratgichni suring — chapda oddiy video, o'ngda dumaloq kadr. Botda esa videoning ostidagi Circle tugmasi yoki /circle buyrug'i kifoya: keyingi 5 daqiqada yuborgan videoyingiz ovozi bilan dumaloq bo'lib qaytadi.",
     sliderLabel: "Doira darajasi",
     rectangle: "To‘rtburchak",
     circle: "Doira",
@@ -127,16 +134,16 @@ export const uz = {
     subtitle: "Ilova o‘rnatmaysiz, ro‘yxatdan o‘tmaysiz. Telegramning o‘zi yetarli.",
     steps: [
       {
-        title: "Havolani nusxalang",
-        body: "Yoqqan video, rasm yoki karusel havolasini ijtimoiy tarmoqdan nusxalang.",
+        title: "Havola, nom yoki ovoz yuboring",
+        body: "Instagram havolasi ham, qo'shiq nomi ham, ovozli xabar ham bo'ladi — bot tushunadi.",
       },
       {
-        title: "Botga yuboring",
-        body: "Havolani @KuyimUZbot ga tashlang va kerakli amalni tanlang: fayl, musiqa yoki doiraviy video.",
+        title: "Amalni tugma orqali tanlang",
+        body: "Natija ostidagi tugmalar: fayl, musiqa, Circle, hattoki Slow, Nightcore va Bass effektlari.",
       },
       {
         title: "Tayyor natijani oling",
-        body: "Bot ajratilgan faylni, topilgan musiqani yoki dumaloq videoni shu chatning o‘zida yuboradi.",
+        body: "Fayl, topilgan trek kartochkasi (muqova, albom, yil, janr) yoki dumaloq video shu chatda keladi.",
       },
     ],
   },
@@ -172,27 +179,31 @@ export const uz = {
     items: [
       {
         q: "Kuyimdan qanday foydalanaman?",
-        a: "Telegramda @KuyimUZbot ni oching, havolani chatga yuboring va bot taklif qiladigan amallardan birini tanlang. Alohida ilova yoki ro‘yxatdan o‘tish shart emas.",
+        a: "Telegramda @KuyimUZbot ni ochib, havola, qo'shiq nomi yoki ovozli xabar yuboring. Bot natijani tugmalar bilan qaytaradi — ulardan keraklisini bosasiz. Alohida ilova yoki ro'yxatdan o'tish shart emas.",
       },
       {
-        q: "Qaysi tarmoqlardagi havolalar ishlaydi?",
-        a: "“Tarmoqlar” bo‘limidagi ro‘yxatda ko‘rsatilgan mashhur tarmoqlarning ochiq havolalari qabul qilinadi. Yopiq (private) postlar va hikoyalar havolalari ishlamasligi mumkin.",
+        q: "Qaysi platformalardagi havolalar ishlaydi?",
+        a: "30 dan ortiq platforma: Instagram, YouTube, TikTok, X, Facebook, SoundCloud va boshqalar — maxsus parserlar hamda o'z serverimizdagi servislar orqali. To'g'ridan-to'g'ri media havolalar (.mp4, .jpg, .mp3) ham qabul qilinadi. Faqat ochiq postlar va kanallar ochiladi.",
       },
       {
-        q: "Videodagi musiqani qanday topasiz?",
-        a: "Bot videodagi audio yo‘lakni tahlil qiladi va mos trekni nom-i-familiyasi bilan qaytaradi. Bu sahifadagi musiqiy demo namuna kontent bilan ishlaydi.",
+        q: "Musiqani qanday topish mumkin?",
+        a: "Uch yo'l bor: videoning ostidagi «Find the music» tugmasi qo'shiqni topadi; nom yozsangiz SoundCloud va YouTube'dan 30 tagacha natija chiqadi, eng mos qo'shiq birinchi bo'ladi; ovozli xabar yoki audio yuborsangiz, bot qo'shiqni muqova kartochkasi (albom, yil, janr) bilan taniydi.",
       },
       {
-        q: "Dumaloq video nima va u qanday yasaladi?",
-        a: "Dumaloq (circle) video — profil rasmi yoki hikoya doirasida chiroyli ko‘rinadigan kvadrat-ish video. Siz istalgan videoni botga yuborasiz, bot uni doira shaklida tayyorlab beradi.",
+        q: "Slow, Nightcore va Bass effektlari qanday ishlaydi?",
+        a: "Topilgan trek kartochkasidagi yoki javobdagi tugmalarni bosasiz — audio/video tanlangan effekt bilan qayta ishlanib yuboriladi. Buyruqlar ham bor: /slow, /nightcore, /bass.",
       },
       {
-        q: "Kuyim APK qachon chiqadi?",
-        a: "APK hozircha “tez orada” bosqichida: unda faqat musiqa stream va atrofdagi musiqani eshitib topish bo‘ladi. Aniq sana e’lon qilinmaguncha, yangiliklarni Telegram botida kuzatib boring.",
+        q: "Dumaloq video qanday yasaladi?",
+        a: "Videoning ostidagi Circle tugmasini bosing — yoki /circle yozib, keyingi 5 daqiqada videoni yuboring: bot uni ovozi bilan dumaloq qilib qaytaradi. /cancel rejimni bekor qiladi.",
+      },
+      {
+        q: "Cheklovlar qanday?",
+        a: "Halol cheklovlar: fayl 49 MB gacha (Telegram limiti), karusel 30 elementgacha. Yopiq akkauntlar va kanallar ochilmaydi, Instagram ba'zi postlar uchun login talab qilishi mumkin, playlist havolasidan birinchi video olinadi.",
       },
       {
         q: "Havolalarim va maxfiyligim haqida nima bilish kerak?",
-        a: "Sayt faqat botga o‘tish uchun havola beradi. Botga yuborgan havolalaringizga ehtiyotkorlik bilan munosabatda bo‘ling: faqat ochiq postlar havolalarini yuboring. Batafsil — maxfiylik siyosatida.",
+        a: "Sayt faqat botga o'tish uchun havola beradi. Botga yuborgan havolalaringizga ehtiyotkorlik bilan munosabatda bo'ling: faqat ochiq postlar havolalarini yuboring. Batafsil — maxfiylik siyosatida.",
       },
     ],
   },

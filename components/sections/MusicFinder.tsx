@@ -14,6 +14,7 @@ type Phase = "idle" | "playing" | "paused" | "found";
 export function MusicFinder({ t }: { t: Dictionary }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState(0);
+  const [fx, setFx] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
 
   useEffect(

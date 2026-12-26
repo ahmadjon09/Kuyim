@@ -31,7 +31,7 @@ type Msg = {
   id: number;
   role: "user" | "bot";
   text?: string;
-  kind?: "video" | "photo" | "carousel";
+  kind?: "video" | "photo" | "carousel" | "audio";
   network?: Network;
   images?: string[];
   musicFound?: boolean;
@@ -406,7 +406,13 @@ export function Demo({ lang, t }: { lang: Locale; t: Dictionary }) {
                     );
                   }
                   const title =
-                    m.kind === "carousel" ? t.demo.resultCarousel : m.kind === "photo" ? t.demo.resultPhoto : t.demo.resultVideo;
+                    m.kind === "carousel"
+                      ? t.demo.resultCarousel
+                      : m.kind === "photo"
+                        ? t.demo.resultPhoto
+                        : m.kind === "audio"
+                          ? t.demo.resultAudio
+                          : t.demo.resultVideo;
                   const images = m.images ?? ["/images/concert.jpg"];
                   const cur = Math.min(slide, images.length - 1);
                   return (
@@ -424,6 +430,12 @@ export function Demo({ lang, t }: { lang: Locale; t: Dictionary }) {
                                 {t.demo.durationSample}
                               </span>
                             </>
+                          )}
+                          {m.kind === "audio" && (
+                            <span className="absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">
+                              <Music2 className="h-3.5 w-3.5" aria-hidden />
+                              {t.demo.resultAudio}
+                            </span>
                           )}
                           {m.kind === "carousel" && (
                             <>
