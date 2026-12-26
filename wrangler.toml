@@ -1,0 +1,6 @@
+# Cloudflare Pages — statik deploy (Worker yo'q).
+# Sayt `output: "export"` bilan build bo'ladi, tayyor fayllar `out/` papkaga chiqadi.
+# Dashboard (Git) deployda: Build command = `npm run build`, output = `out`.
+# CLI orqali deploy: npx wrangler pages deploy out
+name = "kuyim"
+pages_build_output_dir = "out"

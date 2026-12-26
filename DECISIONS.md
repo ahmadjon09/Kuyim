@@ -187,3 +187,9 @@ Foydalanuvchi botning to'liq tavsifini yubordi va "hammasini websitega yozib qoy
 - **Olib tashlandi / yozilmadi**: buyruqlar jadvali, inline rejim, sticker/gif/qr/roll o'yinlari, `/info` va h.k. — saytga kerak emas; botning o'zi aytadi. Bot UI 3 tilde degan da'vo ham ko'chirilmedi (sayt 5 til — botda yetishmaydigan tillar foydalanuvchini chalkashtiradi).
 
 Tekshiruv: typecheck ✓, build ✓ (22 sahifa), qa:check 172/172 ✓, render HTML da faktlar tasdiqlandi (uz/en).
+
+## 15. v6 — Cloudflare deploy: OpenNext xatosi (2026-12-26)
+
+Cloudflare build logida Next qismi muvaffaqiyatli tugab, `npx opennextjs-cloudflare build` (OpenNext/Workers) bosqichi exitCode 1 bilan yiqilgan. Sabab: dashboard loyihasi Worker rejimida edi — sayt esa ataylab pure static (`output: "export"`, zero Worker original talab). **Kodda xato yo'q**: mahalliy `npm run build` to'liq `out/` chiqaradi (`_redirects`/`_headers` bilan birga tasdiqlandi).
+
+Yechim (dashboard tomonda): loyiha **Pages** bo'lishi, Build command `npm run build`, output `out`. Repo tomonda mustahkamlash: `wrangler.toml` (`pages_build_output_dir = "out"`, CLI deploy uchun) + README ga OpenNext xatosini tuzatish eslatmasi. OpenNext config qo'shmadik — Worker arxitekturasiga qaytish talabga zid.

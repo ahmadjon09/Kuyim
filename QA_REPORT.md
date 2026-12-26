@@ -177,3 +177,10 @@ birinchi tekshirilishi kerak bo‘lgan joy shu.
 - 5 til lug'atlari: subtitle lar, 3 qadam, 7 FAQ, formatsAudio/resultAudio, guruh nomlari.
 - Tekshirildi: typecheck ✓; build ✓; qa:check 172/172 ✓; out HTML grep (SoundCloud/Nightcore/49 MB mavjud); preview 200.
 - Tekshirilmadi: brauzer sinovlari (sandboxda brauzer yo'q) — modal jadval, tugma holatlari faqat kod orqali tasdiqlangan.
+
+## Aylanish 8 (v6) — Cloudflare OpenNext deploy xatosi tahlili
+
+- Cloudflare logi: Next build ✓ (22 sahifa) → OpenNext bundling ✘ exitCode 1. Sabab — Worker rejimi, kod emas.
+- Mahalliy qayta tekshiruv: `npm run build` ✓, `out/_redirects` + `out/_headers` mavjud ✓.
+- Qo'shildi: `wrangler.toml` (Pages, `pages_build_output_dir = "out"`), README deploy troubleshooting.
+- Qolgan qadam foydalanuvchida: Cloudflare dashboardda loyihani Pages qilib, build command `npm run build` / output `out` qilish (README dagi jadval).
