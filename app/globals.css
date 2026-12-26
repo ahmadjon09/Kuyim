@@ -181,6 +181,7 @@ input[type="range"].kuyim-range:disabled {
     transition-duration: 0.01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .animate-rise { opacity: 1; animation: none; }
   .eq-playing .eq-bar { transform: scaleY(0.7); }
 }
 
@@ -191,4 +192,28 @@ input[type="range"].kuyim-range:disabled {
 .min-touch {
   min-height: 44px;
   min-width: 44px;
+}
+
+/* Hero: sokin kirish animatsiyasi (bir marta) */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise {
+  opacity: 0;
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes photo-settle {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.animate-photo {
+  animation: photo-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Telefon tilt: rAF tekisligi (transform JS dan) */
+.tilt-smooth {
+  transition: transform 0.12s linear;
+  transform-style: preserve-3d;
+  will-change: transform;
 }

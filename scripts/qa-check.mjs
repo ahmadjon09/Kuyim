@@ -37,7 +37,7 @@ for (const lang of LOCALES) {
   check(html.includes(`href="https://kuyim.uz/${lang}/"`), `${lang} canonical`);
   check((html.match(/rel="alternate"/g) ?? []).length >= 5, `${lang} hreflang (>=5)`);
   check(html.includes("og:image"), `${lang} og:image`);
-  check(html.includes(`/og/${lang}.png`), `${lang} og rasm fayli havolasi`);
+  check(html.includes(`/og/${lang}.jpg`), `${lang} og rasm fayli havolasi`);
   check(html.includes("https://t.me/KuyimUZbot"), `${lang} bot havolasi`);
   const ld = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
   check(ld.length >= 2, `${lang} JSON-LD bloklari (>=2, topildi ${ld.length})`);
@@ -73,8 +73,8 @@ check(existsSync(join(OUT, "qr-kuyim.svg")), "QR SVG mavjud");
 const qr = read("qr-kuyim.svg");
 check(qr.length > 500, "QR SVG mazmuni bor");
 for (const lang of LOCALES) {
-  const f = join(OUT, "og", `${lang}.png`);
-  check(existsSync(f) && statSync(f).size > 10000, `OG ${lang}.png (${existsSync(f) ? statSync(f).size : 0} bayt)`);
+  const f = join(OUT, "og", `${lang}.jpg`);
+  check(existsSync(f) && statSync(f).size > 10000, `OG ${lang}.jpg (${existsSync(f) ? statSync(f).size : 0} bayt)`);
 }
 check(existsSync(join(OUT, "_redirects")) && read("_redirects").includes("/ /uz/"), "_redirects (/ -> /uz/)");
 check(existsSync(join(OUT, "sitemap.xml")), "sitemap.xml mavjud");

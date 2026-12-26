@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { Plus } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/uz";
 import { Eyebrow } from "./SectionHead";
+import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 // FAQ: kartochkasiz, chiziqli ro'yxat. Custom accordion (ARIA bilan).
@@ -31,7 +32,7 @@ export function Faq({ t }: { t: Dictionary }) {
         </h2>
         <p className="mt-4 max-w-xl text-lg leading-8 text-muted">{t.faq.subtitle}</p>
 
-        <div className="mt-10 border-t border-line">
+        <Reveal><div className="mt-10 border-t border-line">
           {t.faq.items.map((item, i) => {
             const isOpen = open === i;
             const btnId = `faq-btn-${uid}-${i}`;
@@ -64,7 +65,7 @@ export function Faq({ t }: { t: Dictionary }) {
               </div>
             );
           })}
-        </div>
+        </div></Reveal>
       </div>
     </section>
   );

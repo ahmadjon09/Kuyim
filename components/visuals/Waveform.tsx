@@ -4,11 +4,14 @@ import { cn } from "@/lib/utils";
 export function Waveform({
   bars = 24,
   playing = false,
+  progress,
   className,
   barClassName = "bg-ink",
 }: {
   bars?: number;
   playing?: boolean;
+  // 0-100 berilsa: shu foizgacha bo'lgan ustunchalar to'liq, qolgani xira
+  progress?: number;
   className?: string;
   barClassName?: string;
 }) {
@@ -18,7 +21,11 @@ export function Waveform({
       {Array.from({ length: bars }).map((_, i) => (
         <span
           key={i}
-          className={cn("eq-bar w-[4px] rounded-full", barClassName)}
+          className={cn(
+            "eq-bar w-[4px] rounded-full",
+            barClassName,
+            progress !== undefined && (i / bars) * 100 > progress && "opacity-30"
+          )}
           style={{
             height: `${10 + heights[i % heights.length] * 22}px`,
             animationDelay: `${(i % 7) * 0.09}s`,

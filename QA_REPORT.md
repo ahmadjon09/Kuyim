@@ -143,3 +143,14 @@ va rasmlar **haqiqiy brauzerda tasdiqlanmadi**; Lighthouse/skrinshotlar ham
 hali ochilmagan (yuqoridagi ro‘yxat amal qiladi). Eng zaif joy sifatida
 "Qanday ishlaydi" mobil variantidagi har qadam ekrani belgilandi — brauzerda
 birinchi tekshirilishi kerak bo‘lgan joy shu.
+
+## Aylanish 5 — v3: OG foto, effektlar, Telegram view
+
+- OG: 5 til × 1200x630 JPG qayta generatsiya qilindi; `uz` varianti ko'z bilan
+  tekshirildi (matn o'qiladi, foto va kartalar joyida). Hajm: ~450 KB (PNG) → ~110 KB (JPG).
+- Effektlar qo'shildi (tilt/sheen/parallax/reveal/progress/waveform-progress/circle-snap):
+  barchasi `prefers-reduced-motion` va touchda o'chadigan qilib yozildi.
+  ⚠️ Brauzer muhiti yo'qligi sababli animatsiyalar jonli tasdiqlanmadi (kod tekshiruvi + typecheck).
+- Demo Telegram Web dark ko'rinishiga o'tkazildi (sidebar, pufaklar, inline tugmalar,
+  sinxron xabar qatori). Sinxron input ikkala formadan ham ishlaydi (bitta state).
+- Tekshiruvlar: typecheck ✓, build ✓, `qa:check` 144/144 ✓ (OG tekshiruvlari .jpg ga yangilandi).

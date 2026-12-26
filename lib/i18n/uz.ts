@@ -71,6 +71,8 @@ export const uz = {
     paste: "Namuna havola:",
     greeting: "Salom! Havola yuboring — video, rasm yoki karuselni ajratib beraman.",
     typing: "Bot yozmoqda…",
+    botLabel: "bot",
+    search: "Qidiruv",
     reset: "Demoning boshidan boshlash",
     emptyHint: "Hozircha xabarlar yo‘q. Yuqoridan namuna havola tanlang yoki o‘z havolangizni yozib “Yuborish”ni bosing.",
     errorEmpty: "Avval havola yozing yoki namuna havolalardan birini tanlang.",

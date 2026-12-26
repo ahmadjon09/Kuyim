@@ -6,6 +6,7 @@ import { BOT_URL } from "@/lib/config/site";
 import type { Dictionary } from "@/lib/i18n/uz";
 import { Waveform } from "@/components/visuals/Waveform";
 import { Eyebrow } from "./SectionHead";
+import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 type ListenPhase = "idle" | "listening" | "found";
@@ -81,7 +82,7 @@ export function ApkSoon({ t }: { t: Dictionary }) {
         </div>
 
         {/* Foto + tinglash bloki */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/10">
+        <Reveal delay={120}><div className="relative overflow-hidden rounded-2xl border border-white/10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/cafe-listen.jpg"
@@ -134,7 +135,7 @@ export function ApkSoon({ t }: { t: Dictionary }) {
               </div>
             )}
           </div>
-        </div>
+        </div></Reveal>
       </div>
     </section>
   );

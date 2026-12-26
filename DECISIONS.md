@@ -131,3 +131,27 @@ nxtlevelcode va design.yaps.ai anti-slop gidlari) va quyidagi qarorlar qabul qil
 - §3–§4 dagi v1 qarorlarning shu bandlarga zid qismlari v2 bilan almashtirilgan
   hisoblanadi (palitra asoslari va "diorama" g‘oyalari emas, ularning bezakli shakli).
 - To‘liq yo‘nalish: `DESIGN.md`.
+
+## 12. v3 — OG foto, didli effektlar, haqiqiy Telegram ko'rinishi (2026-12-26)
+
+Foydalanuvchi v2 ni "sal yaxshi" deb topib, OG generatsiyasi, "cool" effektlar
+va haqiqiy Telegram view so'radi:
+
+- **OG rasmlar qayta generatsiya qilindi** (`public/og/*.jpg`, 1200x630, ~110 KB):
+  chapda matn, o'ngda real foto (`hero-video.jpg`) + konsert kartasi.
+  Format PNG → JPG (hajm 450 KB → ~110 KB). Script: `scripts/generate-og.py`.
+- **Effektlar (hammasi did bilan, slop emas):**
+  - Hero: rAF-lerp tilt (max 5°), sichqoncha sheen'i, sekin scroll-parallax (≤24px),
+    bir martalik rise-in kirishlari, foto "settle" zoomsiz emas — 1.08→1.0.
+    Touch va `prefers-reduced-motion` da hammasi o'chiq.
+  - Header ostida scroll-progress chizig'i (2px, accent).
+  - Scroll-reveal (IO, 12px, bir marta) — faqat asosiy bloklarda.
+  - Music waveform progressga bog'landi (o'tgan qism yonadi).
+  - Circle playground: qo'yilganda 0.45s spring bilan snap.
+  - HowItWorks: chapda progress rels chizig'i faol qadam bilan to'ladi.
+- **Haqiqiy Telegram view:** demo endi Telegram Web dark ko'rinishida qayta qurildi —
+  chatlar ro'yxati (sidebar: qidiruv, aktiv chat, o'qilmaganlar belgisi),
+  wallpaper fon, vaqt + ikki-belgi (✓✓) bilan pufaklar, sana pilulkasi,
+  sarlavhada "yozmoqda…" holati, media ostida inline tugmalar va
+  ishlaydigan xabar qatori (chap forma bilan sinxron; yozilsa mic → send belgisi).
+  Ranglar Telegram dark temasidan olingan (`#17212B`, `#0E1621`, `#182533`, `#2B5278`).

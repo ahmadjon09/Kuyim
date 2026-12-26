@@ -5,6 +5,7 @@ import { Check, Pause, Play, RotateCcw } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/uz";
 import { Waveform } from "@/components/visuals/Waveform";
 import { Eyebrow } from "./SectionHead";
+import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 type Phase = "idle" | "playing" | "paused" | "found";
@@ -62,7 +63,7 @@ export function MusicFinder({ t }: { t: Dictionary }) {
   return (
     <section id="music" className="scroll-mt-16 bg-white" aria-labelledby="music-title">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div>
+        <Reveal><div>
           <Eyebrow>{t.music.eyebrow}</Eyebrow>
           <h2 id="music-title" className="display mt-3 text-4xl leading-[1.1] text-ink">
             {t.music.title}
@@ -92,9 +93,9 @@ export function MusicFinder({ t }: { t: Dictionary }) {
               </button>
             )}
           </div>
-        </div>
+        </div></Reveal>
 
-        <div>
+        <Reveal delay={120}><div>
           {/* Video kadr */}
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-inkdeep shadow-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -137,7 +138,9 @@ export function MusicFinder({ t }: { t: Dictionary }) {
               <p className="truncate text-[15px] font-semibold text-ink">{t.music.trackTitle}</p>
               <p className="truncate text-sm text-muted">{t.music.trackArtist}</p>
             </div>
-            {playing && <Waveform bars={12} playing className="shrink-0" barClassName="bg-accent" />}
+            {(playing || phase === "paused" || found) && (
+              <Waveform bars={14} playing={playing} progress={progress} className="shrink-0" barClassName="bg-accent" />
+            )}
             {found ? (
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-2.5 py-1.5 text-xs font-bold text-white">
                 <Check className="h-3.5 w-3.5" aria-hidden />
@@ -156,7 +159,7 @@ export function MusicFinder({ t }: { t: Dictionary }) {
             )}
             {playing && <p className="mt-3 text-[15px] font-medium text-muted">{t.music.listeningLabel}…</p>}
           </div>
-        </div>
+        </div></Reveal>
       </div>
     </section>
   );

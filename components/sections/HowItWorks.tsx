@@ -119,7 +119,15 @@ export function HowItWorks({ t }: { t: Dictionary }) {
         </div>
 
         <div className="mt-8 grid gap-16 lg:grid-cols-2">
-          <ol ref={stepsRef}>
+          {/* Progress rels: faol qadamga qarab to'ladi (desktop) */}
+          <div className="relative">
+            <div className="absolute bottom-0 left-0 top-0 hidden w-px bg-line lg:block" aria-hidden />
+            <div
+              className="absolute left-0 top-0 hidden w-[3px] -translate-x-px rounded-full bg-accent transition-all duration-500 lg:block"
+              style={{ height: `${((active + 1) / 3) * 100}%` }}
+              aria-hidden
+            />
+          <ol ref={stepsRef} className="relative">
             {t.how.steps.map((step, i) => (
               <li
                 key={step.title}
@@ -127,7 +135,7 @@ export function HowItWorks({ t }: { t: Dictionary }) {
                 className="flex flex-col justify-center py-10 lg:min-h-[68vh] lg:py-0"
                 aria-current={active === i ? "step" : undefined}
               >
-                <div className={cn("transition-opacity duration-500", active === i ? "opacity-100" : "lg:opacity-35")}>
+                <div className={cn("transition-opacity duration-500 lg:pl-10", active === i ? "opacity-100" : "lg:opacity-35")}>
                   <p className={cn("text-sm font-bold tabular-nums", active === i ? "text-accent" : "text-muted")}>
                     0{i + 1}
                   </p>
@@ -144,6 +152,7 @@ export function HowItWorks({ t }: { t: Dictionary }) {
               </li>
             ))}
           </ol>
+          </div>
 
           {/* Desktop: sticky telefon, ekranlar almashadi */}
           <div className="relative hidden lg:block">

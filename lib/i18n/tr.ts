@@ -72,6 +72,8 @@ export const tr: Dictionary = {
     paste: "Örnek bağlantılar:",
     greeting: "Merhaba! Bir bağlantı gönderin — videoyu, fotoğrafı veya carousel'i ayırayım.",
     typing: "Bot yazıyor…",
+    botLabel: "bot",
+    search: "Ara",
     reset: "Demoyu baştan başlat",
     emptyHint: "Henüz mesaj yok. Yukarıdan örnek bağlantıyı seçin veya kendininkini yazıp “Gönder”e basın.",
     errorEmpty: "Önce bağlantı yazın veya örneklerden birini seçin.",

@@ -86,7 +86,7 @@ Eslatma: repo `main` ga birlashgandan keyin Pages avtomatik deploy qiladi
 
 ```bash
 npm run qr       # public/qr-kuyim.svg  (https://t.me/KuyimUZbot)
-npm run og       # public/og/{uz,ru,en,tr,kk}.png  1200x630 — Pillow kerak:
+npm run og       # public/og/{uz,ru,en,tr,kk}.jpg  1200x630 (foto bilan) — Pillow kerak:
                  #   python3 -m venv /tmp/ogvenv && /tmp/ogvenv/bin/pip install pillow
                  #   /tmp/ogvenv/bin/python scripts/generate-og.py
 npm run assets   # ikkalasi birgalikda

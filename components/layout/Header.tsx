@@ -16,6 +16,31 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
   const [langOpen, setLangOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const el = progressRef.current;
+        if (!el) return;
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+        el.style.width = `${pct.toFixed(2)}%`;
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   // Til menyusi: tashqarida bosilsa / Escape — yopiladi
   useEffect(() => {
@@ -153,6 +178,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dictionary }) {
             </button>
           </div>
         </div>
+        <div ref={progressRef} className="absolute bottom-0 left-0 h-[2px] bg-accent" style={{ width: "0%" }} aria-hidden />
       </header>
 
       {/* Mobil menyu — route'ga bog'langan modal */}

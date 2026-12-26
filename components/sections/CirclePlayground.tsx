@@ -4,14 +4,15 @@ import { useRef, useState } from "react";
 import { MoveHorizontal } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/uz";
 import { Eyebrow } from "./SectionHead";
+import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 // Oldin / keyin taqqoslash: chap — to'rtburchak foto, o'ng — dumaloq kadr.
 // Ajratgichni drag yoki slider bilan suriladi. Scroll/morfing gimmicklari yo'q.
 export function CirclePlayground({ t }: { t: Dictionary }) {
   const [pos, setPos] = useState(55);
+  const [dragging, setDragging] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
-  const draggingRef = useRef(false);
 
   function posFromPointer(clientX: number) {
     const el = frameRef.current;
@@ -24,22 +25,22 @@ export function CirclePlayground({ t }: { t: Dictionary }) {
   return (
     <section id="circle" className="scroll-mt-16 bg-white" aria-labelledby="circle-title">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div>
+        <Reveal><div>
           <div
             ref={frameRef}
             role="img"
             aria-label={`${t.circle.sliderLabel}: ${pos}%`}
             onPointerDown={(e) => {
               if (e.pointerType === "mouse" && e.button !== 0) return;
-              draggingRef.current = true;
+              setDragging(true);
               (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
               posFromPointer(e.clientX);
             }}
             onPointerMove={(e) => {
-              if (draggingRef.current) posFromPointer(e.clientX);
+              if (dragging) posFromPointer(e.clientX);
             }}
-            onPointerUp={() => (draggingRef.current = false)}
-            onPointerCancel={() => (draggingRef.current = false)}
+            onPointerUp={() => setDragging(false)}
+            onPointerCancel={() => setDragging(false)}
             className="relative aspect-[16/10] cursor-ew-resize touch-none select-none overflow-hidden rounded-2xl bg-inkdeep shadow-card"
             style={{ touchAction: "none" }}
           >
@@ -54,7 +55,10 @@ export function CirclePlayground({ t }: { t: Dictionary }) {
             {/* To'rtburchak versiya (chapda clip bilan) */}
             <div
               className="absolute inset-0"
-              style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+              style={{
+                clipPath: `inset(0 ${100 - pos}% 0 0)`,
+                transition: dragging ? "none" : "clip-path 0.45s cubic-bezier(0.22,1,0.36,1)",
+              }}
               aria-hidden
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -97,9 +101,9 @@ export function CirclePlayground({ t }: { t: Dictionary }) {
             </span>
           </div>
           <p className="text-sm text-muted">{t.circle.dragHint}</p>
-        </div>
+        </div></Reveal>
 
-        <div>
+        <Reveal delay={120}><div>
           <Eyebrow>{t.circle.eyebrow}</Eyebrow>
           <h2 id="circle-title" className="display mt-3 text-4xl leading-[1.1] text-ink">
             {t.circle.title}
@@ -135,7 +139,7 @@ export function CirclePlayground({ t }: { t: Dictionary }) {
               {t.circle.circle}
             </button>
           </div>
-        </div>
+        </div></Reveal>
       </div>
     </section>
   );

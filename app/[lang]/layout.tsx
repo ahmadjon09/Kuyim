@@ -46,7 +46,7 @@ export async function generateMetadata({
       description: t.meta.description,
       images: [
         {
-          url: `/og/${locale}.png`,
+          url: `/og/${locale}.jpg`,
           width: 1200,
           height: 630,
           alt: `Kuyim — @KuyimUZbot`,
@@ -57,7 +57,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t.meta.title,
       description: t.meta.description,
-      images: [`/og/${locale}.png`],
+      images: [`/og/${locale}.jpg`],
     },
     robots: { index: true, follow: true },
   };

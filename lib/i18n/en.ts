@@ -72,6 +72,8 @@ export const en: Dictionary = {
     paste: "Sample links:",
     greeting: "Hi! Send a link — I'll extract the video, photo or carousel.",
     typing: "Bot is typing…",
+    botLabel: "bot",
+    search: "Search",
     reset: "Restart the demo",
     emptyHint: "No messages yet. Pick a sample link above or type your own and press Send.",
     errorEmpty: "Type a link first or pick one of the samples.",
