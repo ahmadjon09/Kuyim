@@ -25,6 +25,7 @@
     "simple-icons": "13.13.0"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "22.15.3",
     "@types/qrcode": "1.5.5",
     "@types/react": "19.1.0",
