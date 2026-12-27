@@ -193,3 +193,22 @@ Tekshiruv: typecheck ✓, build ✓ (22 sahifa), qa:check 172/172 ✓, render HT
 Cloudflare build logida Next qismi muvaffaqiyatli tugab, `npx opennextjs-cloudflare build` (OpenNext/Workers) bosqichi exitCode 1 bilan yiqilgan. Sabab: dashboard loyihasi Worker rejimida edi — sayt esa ataylab pure static (`output: "export"`, zero Worker original talab). **Kodda xato yo'q**: mahalliy `npm run build` to'liq `out/` chiqaradi (`_redirects`/`_headers` bilan birga tasdiqlandi).
 
 Yechim (dashboard tomonda): loyiha **Pages** bo'lishi, Build command `npm run build`, output `out`. Repo tomonda mustahkamlash: `wrangler.toml` (`pages_build_output_dir = "out"`, CLI deploy uchun) + README ga OpenNext xatosini tuzatish eslatmasi. OpenNext config qo'shmadik — Worker arxitekturasiga qaytish talabga zid.
+
+## 16. v7 — wrangler.toml Workers Static Assets shakliga o'tkazildi (2026-12-26)
+
+Foydalanuvchi CI/CLI emas, Cloudflare dashboardning o'z Git-buildidan (Workers Builds) deploy qilmoqchi. U oqim `npx wrangler deploy` yuboradi, avvalgi `pages_build_output_dir` config esa "Missing entry-point to Worker script or to assets directory" xatosini berdi (wrangler uni Pages loyihasi deb bildi). Internet/qidiruv + rasmiy docs (developers.cloudflare.com/workers/static-assets) bo'yicha assets-only config qabul qilindi:
+
+```toml
+name = "kuyim"
+compatibility_date = "2025-01-01"
+[assets]
+directory = "./out"
+not_found_handling = "404-page"
+[previews]
+```
+
+- `main`/Worker skripti yo'q — wrangler `out/` ni static asset yuklaydi; `_headers`/`_redirects` Workers Static Assets'da ham qo'llanadi (rasmiy/iklamchi manbalar tasdiqladi).
+- Bo'sh `[previews]` bloki: Workers Builds non-production branchlarda `wrangler preview` ishga tushiradi; blok bo'lmasa buyruq config bosqichida yiqilishi mumkin (jamiyat fixi). Mahalliy sinovda blok bilan ham `wrangler preview` faqat token bosqichigacha yetdi (lokalda kutilgan).
+- `wrangler` devDependency qo'shildi (Workers Builds package.json dagi versiyani ishlatadi) — 4.177.0.
+- **Tekshiruv**: `npm run build` ✓; `wrangler deploy --dry-run` ✓ — "Read 174 files from the assets directory out", entry-point xatosi yo'q.
+- Dashboardda foydalanuvchi qilishi kerak: Build command = `npm run build` (aks holda `out/` yaratilmaydi). Deploy command default (`npx wrangler deploy`) qoladi.

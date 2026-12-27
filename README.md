@@ -35,38 +35,35 @@ python3 -m http.server 4173 --directory out
 # http://127.0.0.1:4173/uz/
 ```
 
-## Cloudflare Pages ga deploy (zero Worker)
+## Cloudflare ga deploy (dashboard Git-build, Workers Static Assets)
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → **Connect to Git** (yoki upload).
-2. Build sozlamalari:
+Sayt pure static (`output: "export"`), server/Worker kodi yo‘q. Eng oson yo‘l —
+Cloudflare dashboardning o‘zidagi Git-build (Workers Builds):
+
+1. Dashboard → Workers & Pages → Create → connect GitHub repo (`ahmadjon09/Kuyim`).
+2. **Settings → Builds** sozlamalari:
 
    | Sozlama | Qiymat |
    |---|---|
-   | Framework preset | Next.js (Static HTML Export) yoki None |
    | Build command | `npm run build` |
-   | Build output directory | `out` |
+   | Deploy command | `npx wrangler deploy` (default) |
    | Root directory | `/` (repo ildizi) |
    | Production branch | `main` |
-   | Node versiyasi | 22 (`.nvmrc` bor) |
-   | Environment variables | kerak emas |
 
-3. **Worker, Pages Functions yoki middleware ishlatilmaydi** — sayt to‘liq statik.
-   - `public/_redirects`: `/` → `/uz/` (302)
-   - `public/_headers`: xavfsizlik sarlavhalari va keshlash
-   - Ildiz uchun mustaqil fallback: `public/index.html` (meta-refresh → `/uz/`)
-4. Custom domain: Pages loyihasi → Custom domains → `kuyim.uz` ni ulang.
-   DNS yozuvi Cloudflare tomonidan avtomatik yaratiladi (CNAME → `<loyiha>.pages.dev`).
+3. `wrangler.toml` repoda tayyor: `[assets] directory = "./out"`,
+   `not_found_handling = "404-page"` — Worker skripti (`main`) kerak emas,
+   wrangler `out/` papkasini static asset sifatida yuklaydi.
+   `out/` dagi `_headers`/`_redirects` Workers Static Assets da ham ishlaydi.
+4. Custom domain: loyiha → Settings → Domains → `kuyim.uz` ni ulang.
 
-Eslatma: repo `main` ga birlashgandan keyin Pages avtomatik deploy qiladi
-(build command yuqoridagi jadvaldagi kabi sozlangan bo‘lsa).
+> **⚠️ Ikki muhim nuqta:**
+> - **Build command bo‘sh bo‘lsa**, `out/` yaratilmaydi va deploy yiqiladi
+>   (`Missing entry-point...` xatosi ham shundan chiqishi mumkin — asl sabab
+>   assets config yo‘qligi edi, endi `wrangler.toml` da bor).
+> - **OpenNext (`npx opennextjs-cloudflare build`) kerak emas** — u serverli
+>   Next.js (Worker) uchun; bu sayt to‘liq statik, u bosqichda yiqiladi.
 
-> **⚠️ Muhim:** Next.js aniqlanganda dashboard ba'zan **Workers Builds + OpenNext**
-> (`npx opennextjs-cloudflare build`) rejimini taklif qiladi. Bu saytga kerak emas —
-> u to‘liq statik, OpenNext bosqichida yiqiladi
-> (`Running custom build ... failed`, exitCode 1). Loyiha **Pages** bo‘lishi shart.
-> Agar xato chiqsa: Pages loyihasi → Settings → Builds → Build sozlamalarida
-> custom build commandni `npm run build` ga qaytaring, outputni `out` qiling,
-> so‘ng *Retry deployment*. Yoki yangi Pages loyiha yarating (Worker emas).
+Muqobil (qo‘lda): `npm run build && npx wrangler pages deploy out` — Pages loyihasiga.
 
 ## Tillar va routing
 

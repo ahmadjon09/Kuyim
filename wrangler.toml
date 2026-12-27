@@ -1,6 +1,16 @@
-# Cloudflare Pages — statik deploy (Worker yo'q).
-# Sayt `output: "export"` bilan build bo'ladi, tayyor fayllar `out/` papkaga chiqadi.
-# Dashboard (Git) deployda: Build command = `npm run build`, output = `out`.
-# CLI orqali deploy: npx wrangler pages deploy out
+# Cloudflare Workers Static Assets — dashboard (Git) deploy uchun.
+# Sayt pure static: `next build` (output: "export") -> out/ papkasi.
+# Cloudflare dashboard -> Settings -> Build:
+#   Build command:  npm run build
+#   Deploy command: npx wrangler deploy   (default qiymat)
+# Worker skripti (main) YO'Q — wrangler faqat `out/` ni asset sifatida yuklaydi.
+# out/ dagi _headers va _redirects fayllari Workers Static Assets da ham ishlaydi.
 name = "kuyim"
-pages_build_output_dir = "out"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./out"
+not_found_handling = "404-page"
+
+# Workers Builds preview-branch buildlar uchun (bo'sh blok yetarli).
+[previews]

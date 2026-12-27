@@ -184,3 +184,10 @@ birinchi tekshirilishi kerak bo‘lgan joy shu.
 - Mahalliy qayta tekshiruv: `npm run build` ✓, `out/_redirects` + `out/_headers` mavjud ✓.
 - Qo'shildi: `wrangler.toml` (Pages, `pages_build_output_dir = "out"`), README deploy troubleshooting.
 - Qolgan qadam foydalanuvchida: Cloudflare dashboardda loyihani Pages qilib, build command `npm run build` / output `out` qilish (README dagi jadval).
+
+## Aylanish 9 (v7) — Workers Static Assets config
+
+- wrangler.toml: pages_build_output_dir olib tashlandi → [assets] directory="./out", not_found_handling="404-page", bo'sh [previews].
+- wrangler 4.177.0 devDependency sifatida qo'shildi.
+- Tekshirildi: build ✓; `wrangler deploy --dry-run` ✓ (174 fayl); `wrangler preview` config xatosiz token bosqichiga yetdi (lokalda token yo'qligi kutilgan).
+- Tekshirilmadi: haqiqiy deploy (token/akkaunt foydalanuvchida) — dashboardda Build command `npm run build` qo'yilishi shart.
