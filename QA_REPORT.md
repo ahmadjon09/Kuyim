@@ -191,3 +191,10 @@ birinchi tekshirilishi kerak bo‘lgan joy shu.
 - wrangler 4.177.0 devDependency sifatida qo'shildi.
 - Tekshirildi: build ✓; `wrangler deploy --dry-run` ✓ (174 fayl); `wrangler preview` config xatosiz token bosqichiga yetdi (lokalda token yo'qligi kutilgan).
 - Tekshirilmadi: haqiqiy deploy (token/akkaunt foydalanuvchida) — dashboardda Build command `npm run build` qo'yilishi shart.
+
+## Aylanish 10 (v8) — logotip birligi + bot GIF
+
+- SVG: logo/favicon/icon header geometriyasiga moslandi (renderda ko‘rildi ✓); PNG ikonkalari qayta generatsiya qilindi (icon-512 ko‘rildi ✓).
+- GIF: 640×360, 60 kadr, loop=0, 894 KB; 0 va 15-kadrlar ko‘rildi (aylanish + orbit tasdiqlandi) ✓; circle-crop xavfsizligi hisoblandi ✓.
+- build ✓; qa:check 172/172 ✓; out/ da bot-loop.gif + yangi ikonkalari bor ✓.
+- Tekshirilmadi: brauzerda favicon ko‘rinishi, Telegramda GIF foto sifatida qabul qilinishi (GIF statik birinchi kadr — bot-photo.png ham yetkazildi).

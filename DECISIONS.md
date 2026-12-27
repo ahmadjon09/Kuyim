@@ -212,3 +212,15 @@ not_found_handling = "404-page"
 - `wrangler` devDependency qo'shildi (Workers Builds package.json dagi versiyani ishlatadi) — 4.177.0.
 - **Tekshiruv**: `npm run build` ✓; `wrangler deploy --dry-run` ✓ — "Read 174 files from the assets directory out", entry-point xatosi yo'q.
 - Dashboardda foydalanuvchi qilishi kerak: Build command = `npm run build` (aks holda `out/` yaratilmaydi). Deploy command default (`npx wrangler deploy`) qoladi.
+
+## 17. v8 — SVG logolar header dizayniga birlashtirildi + bot GIF (2026-12-27)
+
+Muammo: headerdagi logo (monoxrom halqa + ustunchalar, gradientsiz) foydalanuvchiga yoqqan, lekin `logo.svg`/`favicon.svg`/`app/icon.svg` eski v1 gradient dizaynida (`#14123A` kvadrat, kamalak halqa) qolib ketgan edi.
+
+- Uchala SVG ham `Logo.tsx` geometriyasi bilan aynan bir xil qilib qayta yozildi (40×40, halqa r17/pt3, 4 ta ustuncha; rang — ink #12181F):
+  - `logo.svg` — shaffof fon, sof belgi (headerdagidek).
+  - `favicon.svg` + `app/icon.svg` — oq yumaloq kvadrat fonida (translate(4 4) scale(0.8)) — brauzer tablarida o‘qilishi uchun.
+- PNG ikonkalari (`icon-512/192.png`, `apple-touch-icon.png`) ham shu dizaynga yangilandi (`scripts/generate-icons.py` Pillow bilan qayta chizildi, oq fon + ink belgi, 4× supersampling).
+- Tekshirildi: favicon.svg va icon-512.png renderda ko‘rildi — header belgi bilan aynan mos.
+
+**Bot GIF:** `public/bot-loop.gif` — 640×360, 60 kadr, 3 s cheksiz loop (~894 KB). Markazda oq Kuyim belgisi (engil puls), atrofida oq chiplarda 8 mashhur tarmoq (Instagram, TikTok, YouTube, Telegram, X, Facebook, WhatsApp, Pinterest — Simple Icons brend ranglari) orbit bo‘ylab aylanadi. Orbit radiusi (128) + chip (r30) Telegramning dumaloq foto kesilishiga (markaziy 360×360) sig‘adi — burchaklar faqat fon rangi. Birinchi kadr `public/bot-photo.png` sifatida ham saqlandi (statik variant). Generatorlar: `scripts/render-gif-assets.mjs` (@resvg/resvg-js bilan SVG→PNG; cairosvg libcairo yo‘qligi sababli ishlamadi) + `scripts/generate-bot-gif.py` (Pillow). Kadrlar ko‘rildi — ikonkalarning hammasi tanib bo‘ladi.

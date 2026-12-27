@@ -1,62 +1,43 @@
 #!/usr/bin/env python3
-"""App ikonkalarini generatsiya qilish (512 master -> 192, apple-touch 180).
-
-Dizayn: siyoh fon + gradient halqa (konsentrik halqalar) + oq tovush ustunchalari.
-Ishlatish: python3 scripts/generate-icons.py  ->  public/icon-512.png, icon-192.png, apple-touch-icon.png
-"""
-import os
+# PWA/Apple PNG ikonkalari — header logotipi bilan bir xil monoxrom dizayn:
+# oq fon, siyoh (#12181F) halqa + tovush ustunchalari (favicon.svg bilan bir geometriya).
+# Ishlatish: /tmp/ogvenv/bin/python scripts/generate-icons.py
+import pathlib
 
 from PIL import Image, ImageDraw
 
-ROOT = os.path.join(os.path.dirname(__file__), "..")
-OUT = os.path.join(ROOT, "public")
-INK = (20, 18, 58)
-VIOLET = (91, 61, 245)
-CORAL = (255, 61, 110)
-AMBER = (255, 176, 32)
-ICE = (243, 244, 255)
+INK = (18, 19, 25)
+WHITE = (255, 255, 255)
+PUBLIC = pathlib.Path("public")
 
 
-def lerp(a, b, t):
-    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+def draw_icon(size: int) -> Image.Image:
+    ss = 4  # supersampling — tekis chekkalar uchun
+    s = size * ss
+    img = Image.new("RGB", (s, s), WHITE)
+    draw = ImageDraw.Draw(img)
+
+    # 40 birlikli fazo -> canvas: translate(4 4) scale(0.8) (favicon.svg bilan bir xil)
+    def m(v: float) -> float:
+        return (4 + 0.8 * v) * s / 40
+
+    def w(v: float) -> float:
+        return max(1.0, v * 0.8 * s / 40)
+
+    # Halqa
+    draw.ellipse([m(3), m(3), m(37), m(37)], outline=INK, width=round(w(3)))
+    # Tovush ustunchalari
+    bars = [(12, 17, 3, 6), (17, 13, 3, 14), (22, 15.5, 3, 9), (25.5, 18.5, 3, 3)]
+    for x, y, bw, bh in bars:
+        draw.rounded_rectangle(
+            [m(x), m(y), m(x + bw), m(y + bh)],
+            radius=w(1.5),
+            fill=INK,
+        )
+    return img.resize((size, size), Image.LANCZOS)
 
 
-def make_master(size=512):
-    img = Image.new("RGB", (size, size), INK)
-    d = ImageDraw.Draw(img)
-    cx = cy = size // 2
-    # Gradient halqa: radius bo'yicha violet -> coral -> amber
-    r_out = int(size * 0.34)
-    for r in range(r_out, 0, -2):
-        t = r / r_out
-        if t > 0.62:
-            c = lerp(CORAL, VIOLET, (t - 0.62) / 0.38)
-        elif t > 0.34:
-            c = lerp(AMBER, CORAL, (t - 0.34) / 0.28)
-        else:
-            c = INK
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=c)
-    # Tovush ustunchalari (oq, markazda tekislangan)
-    u = size / 512.0
-    # (x boshlanishi, kengligi, balandligi) — ulushlarda
-    bars = [(0.315, 0.085, 0.16), (0.408, 0.085, 0.28), (0.501, 0.085, 0.20), (0.594, 0.085, 0.11)]
-    for fx, fw, fh in bars:
-        x0, x1 = fx * size, (fx + fw) * size
-        y0, y1 = cy - fh * size / 2, cy + fh * size / 2
-        d.rounded_rectangle([x0, y0, x1, y1], radius=max(2, int(14 * u)), fill=ICE)
-    # Markaz nuqta
-    cr = int(14 * u)
-    d.ellipse([cx - cr, cy - cr, cx + cr, cy + cr], fill=INK)
-    return img
-
-
-def main():
-    master = make_master(512)
-    master.save(os.path.join(OUT, "icon-512.png"), optimize=True)
-    master.resize((192, 192), Image.LANCZOS).save(os.path.join(OUT, "icon-192.png"), optimize=True)
-    master.resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "apple-touch-icon.png"), optimize=True)
-    print("Ikonkalar tayyor: icon-512.png, icon-192.png, apple-touch-icon.png")
-
-
-if __name__ == "__main__":
-    main()
+for name, size in [("icon-512.png", 512), ("icon-192.png", 192), ("apple-touch-icon.png", 180)]:
+    out = PUBLIC / name
+    draw_icon(size).save(out, optimize=True)
+    print(out, out.stat().st_size, "bayt")
